@@ -5,27 +5,32 @@ import { displayName, readGuestFromLocation } from "./guest";
 
 const INVITATION = {
   couple: {
-    bride: "ජනනි",
-    groom: "හසුන්",
-    brideFull: "ජනනි කරුණාරත්න",
-    groomFull: "හසුන් පරගොඩ ලියනගේ",
+    bride: "තේජානි",
+    groom: "සඳුල",
+    brideFull: "තේජානි කරුණාරත්න",
+    groomFull: "සඳුල පරගොඩ ලියනගේ",
   },
   date: {
-    displayNumeric: "10 . 12 . 2026",
-    displayLong: "2026 දෙසැම්බර් මස 10 වන දින",
-    countdownTarget: "2026-12-10T09:30:00+05:30",
+    displayNumeric: "04 . 04 . 2027",
+    displayLong: "2027 අප්‍රේල් මස 04 වන දින",
+    countdownTarget: "2027-04-04T09:30:00+05:30",
   },
   time: {
     ceremonyStart: "පෙ.ව. 9:30",
-    ceremonyEnd: "ප.ව. 4:00",
-    welcome: "උදෑසන 8:00",
+    ceremonyEnd: "ප.ව. 1:00",
+    welcome: "උදෑසන 9:00",
+    ringExchange: { si: "පෙ.ව. 9:30", en: "9:30 A.M." },
+    teaTable: { si: "පෙ.ව. 10:30", en: "10:30 A.M." },
   },
   venue: {
-    name: "The Golden Crown Ballroom",
-    hotel: "Heritage Hotel",
-    city: "Anuradhapura",
-    mapQuery: "Heritage Hotel Anuradhapura, 8.3270834,80.3787097",
-    googleMapsLink: "https://maps.app.goo.gl/fjBMME7LuiS2rDLEA",
+    name: "අප නිවසේදී",
+    nameEn: "At Our Home",
+    address: "අංක 27/3, මල්වත්ත පාර, කඩවත.",
+    addressEn: "No. 27/3, Malwatta Road, Kadawatha, Sri Lanka.",
+    hotel: "No. 27/3, Malwatta Road",
+    city: "Kadawatha",
+    mapQuery: "Malwatta Road, Kadawatha, Sri Lanka",
+    googleMapsLink: "https://www.google.com/maps/search/?api=1&query=Malwatta+Road+Kadawatha+Sri+Lanka",
   },
   rsvpContacts: [
     { name: "W. M. S. Karunarathne", phone: "071 419 4178" },
@@ -50,19 +55,18 @@ const PRE_IMAGES = [
 
 const HERO_BACKGROUND_IMAGE = PRE_IMAGES[4];
 const COUPLE_IMAGES = ["/c1.jpeg", "/c2.jpeg"];
-const THEME_WATERMARK_IMAGE = "/Gemini_Generated_Image_bu4x6cbu4x6cbu4x.jpg";
 
 function GuestInvite({ name, lang, className = "" }: { name: string; lang: 'si' | 'en'; className?: string }) {
   const bodyFont = `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`;
-  const bodyStyle = { fontFamily: bodyFont, fontWeight: 500, color: "#5A4A33", fontSize: "clamp(0.95rem,3.6vw,1.1rem)", lineHeight: 1.7 };
+  const bodyStyle = { fontFamily: bodyFont, fontWeight: 500, color: "#4A3358", fontSize: "clamp(0.95rem,3.6vw,1.1rem)", lineHeight: 1.7 };
   return (
     <div className={`flex flex-col items-center text-center ${className}`}>
-      <div aria-hidden="true" className="flex items-center gap-3" style={{ color: "#B98A2F" }}>
-        <span style={{ width: 34, height: 1, background: "linear-gradient(90deg, transparent, #B98A2F)" }}></span>
+      <div aria-hidden="true" className="flex items-center gap-3" style={{ color: "#9B5FC8" }}>
+        <span style={{ width: 34, height: 1, background: "linear-gradient(90deg, transparent, #9B5FC8)" }}></span>
         <span style={{ fontSize: "0.7rem" }}>❖</span>
-        <span style={{ width: 34, height: 1, background: "linear-gradient(90deg, #B98A2F, transparent)" }}></span>
+        <span style={{ width: 34, height: 1, background: "linear-gradient(90deg, #9B5FC8, transparent)" }}></span>
       </div>
-      <p className="mt-2 max-w-[24ch]" style={{ fontFamily: "'Cormorant Garamond', 'Noto Sans Sinhala', Georgia, serif", fontStyle: "italic", fontWeight: 600, color: "#8C6420", fontSize: "clamp(1.3rem,5.2vw,1.7rem)", lineHeight: 1.35 }}>Dear {name}</p>
+      <p className="mt-2 max-w-[24ch]" style={{ fontFamily: "'Cormorant Garamond', 'Noto Sans Sinhala', Georgia, serif", fontStyle: "italic", fontWeight: 600, color: "#6A2C91", fontSize: "clamp(1.3rem,5.2vw,1.7rem)", lineHeight: 1.35 }}>Dear {name}</p>
       <p className="mt-0.5 max-w-[30ch]" style={bodyStyle}>
         {lang === 'si' ? 'අපගේ විශේෂ දිනය අප සමඟ සැමරීමට සාදරයෙන් ආරාධනා කරමු.' : 'We cordially invite you to celebrate our special day with us.'}
       </p>
@@ -96,7 +100,7 @@ function FloatingPetals() {
       return;
     }
 
-    const colors = ["#d4af37", "#f2df96", "#8f7322", "#b5932f", "#fdf8e6"];
+    const colors = ["#B57EDC", "#E3CCF5", "#6A2C91", "#9B5FC8", "#FBF5FF"];
     const petalCount = isMobile ? 10 : 18;
 
     const newPetals = Array.from({ length: petalCount }).map((_, i) => ({
@@ -118,7 +122,7 @@ function FloatingPetals() {
       {petals.map((petal) => (
         <motion.div
           key={petal.id}
-          className="absolute drop-shadow-[0_2px_10px_rgba(110,87,20,0.3)]"
+          className="absolute drop-shadow-[0_2px_10px_rgba(80,30,110,0.3)]"
           style={{ color: petal.color }}
           initial={{
             x: `${petal.x}vw`,
@@ -148,75 +152,146 @@ function FloatingPetals() {
   );
 }
 
-function CountdownTimer({ isDark = false, lang = "si" }: { isDark?: boolean, lang?: "si" | "en" }) {
+/** Simple lotus drawn from rotated petals; used as ornament in the countdown. */
+function LotusIcon({ size = 28, petals = 7, className = "", style }: { size?: number; petals?: number; className?: string; style?: React.CSSProperties }) {
+  const spread = 150;
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100" className={className} style={style} aria-hidden="true">
+      <defs>
+        <linearGradient id="lotus-petal" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#E3CCF5" />
+          <stop offset="55%" stopColor="#B57EDC" />
+          <stop offset="100%" stopColor="#6A2C91" />
+        </linearGradient>
+      </defs>
+      {Array.from({ length: petals }).map((_, i) => {
+        const angle = -spread / 2 + (spread / (petals - 1)) * i;
+        return (
+          <path
+            key={i}
+            d="M50 88 C38 70 38 40 50 14 C62 40 62 70 50 88 Z"
+            fill="url(#lotus-petal)"
+            stroke="#FFFBFF"
+            strokeWidth="1.2"
+            opacity={1 - Math.abs(angle) / 260}
+            transform={`rotate(${angle} 50 88)`}
+          />
+        );
+      })}
+      <ellipse cx="50" cy="88" rx="10" ry="3.5" fill="#F4C84A" opacity="0.9" />
+    </svg>
+  );
+}
+
+function CountdownTimer({ lang = "si" }: { isDark?: boolean, lang?: "si" | "en" }) {
   const targetDate = new Date(INVITATION.date.countdownTarget).getTime();
   const [timeLeft, setTimeLeft] = useState(targetDate - Date.now());
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft(targetDate - Date.now());
-    }, 1000);
-
+    const timer = setInterval(() => setTimeLeft(targetDate - Date.now()), 1000);
     return () => clearInterval(timer);
   }, [targetDate]);
 
-  const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
-  const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+  const t = Math.max(0, timeLeft);
+  const days = Math.floor(t / 86400000);
+  const hours = Math.floor((t % 86400000) / 3600000);
+  const minutes = Math.floor((t % 3600000) / 60000);
+  const seconds = Math.floor((t % 60000) / 1000);
 
+  if (timeLeft <= 0) {
+    return (
+      <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="mt-8 flex flex-col items-center gap-3">
+        <LotusIcon size={72} petals={9} />
+        <p style={{ fontFamily: `'Noto Serif Sinhala', 'Abhaya Libre', serif`, fontWeight: 600, color: "#6A2C91", fontSize: "clamp(1.4rem,5vw,2rem)" }}>
+          {lang === "si" ? "අද අපේ සුබ දවසයි!" : "Today is the day!"}
+        </p>
+      </motion.div>
+    );
+  }
+
+  // progress = how much of each ring is filled (fraction of its full cycle remaining)
   const stats = [
-    { label: lang === "si" ? "දින" : "Days", value: days },
-    { label: lang === "si" ? "පැය" : "Hours", value: hours },
-    { label: lang === "si" ? "මිනිත්තු" : "Mins", value: minutes },
-    { label: lang === "si" ? "තත්පර" : "Secs", value: seconds },
+    { key: "d", label: lang === "si" ? "දින" : "Days", value: days, progress: Math.min(days / 365, 1) },
+    { key: "h", label: lang === "si" ? "පැය" : "Hours", value: hours, progress: hours / 24 },
+    { key: "m", label: lang === "si" ? "මිනිත්තු" : "Minutes", value: minutes, progress: minutes / 60 },
+    { key: "s", label: lang === "si" ? "තත්පර" : "Seconds", value: seconds, progress: seconds / 60 },
   ];
 
+  const R = 42;
+  const C = 2 * Math.PI * R;
+
   return (
-    <div className="flex flex-wrap gap-2 sm:gap-4 md:gap-8 justify-center w-full max-w-4xl mx-auto mt-8 md:mt-16 z-20 px-2">
-      {stats.map((stat, i) => (
-        <motion.div
-          key={stat.label}
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: i * 0.15, type: "spring", stiffness: 80 }}
-          className="relative group"
-        >
-          <div
-            className={`relative w-[4.5rem] h-[6.5rem] sm:w-20 sm:h-28 md:w-32 md:h-44 rounded-t-full shadow-[0_15px_35px_-10px_rgba(0,0,0,0.15)] flex flex-col items-center justify-center overflow-hidden transition-all duration-700 group-hover:-translate-y-3 ${isDark ? "bg-[#8f7322] " : "bg-white "
-              }`}
+    <div className="relative mx-auto mt-8 grid w-full max-w-xl grid-cols-4 gap-2 px-1 sm:gap-5">
+      {stats.map((stat, i) => {
+        const display = stat.key === "d" ? String(stat.value) : String(stat.value).padStart(2, "0");
+        const endAngle = stat.progress * 2 * Math.PI - Math.PI / 2;
+        return (
+          <motion.div
+            key={stat.key}
+            initial={{ opacity: 0, y: 26, scale: 0.9 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.14, type: "spring", stiffness: 90, damping: 14 }}
+            className="flex flex-col items-center"
           >
-            <div
-              className={`absolute inset-1.5 sm:inset-2 md:inset-3 ] rounded-t-full pointer-events-none ${isDark ? "" : ""
-                }`}
-            />
-
-            <span
-              className={`font-numeric text-2xl sm:text-3xl md:text-5xl leading-none relative z-10 drop-shadow-sm mt-3 sm:mt-4 md:mt-6 transition-transform duration-500 group-hover:scale-110 ${isDark ? "text-white" : "text-[#8f7322]"
-                }`}
-            >
-              {Math.max(0, stat.value).toString().padStart(2, "0")}
-            </span>
-
-            <div className="w-full flex justify-center mt-2 sm:mt-3 md:mt-6 mb-1 sm:mb-2 relative z-10">
-              <span
-                className={`text-[5px] sm:text-[6px] md:text-[11px] tracking-[0.2em] sm:tracking-[0.3em] md:tracking-[0.4em] font-bold px-2 sm:px-3 py-1 sm:py-1.5 rounded-full shadow-sm whitespace-nowrap ${isDark
-                  ? "bg-white/10 text-white "
-                  : "bg-stone-50 text-stone-500 "
-                  }`}
-              >
-                {stat.label}
-              </span>
+            <LotusIcon size={30} petals={5} className="-mb-2 relative z-10 drop-shadow-[0_3px_6px_rgba(106,44,145,0.25)]" />
+            <div className="relative aspect-square w-full max-w-[120px]">
+              {/* soft halo; the seconds ring breathes */}
+              <motion.div
+                aria-hidden="true"
+                className="absolute inset-[6%] rounded-full"
+                style={{ background: "radial-gradient(circle at 50% 40%, #FFFFFF 0%, #F6EEFC 55%, #E9DAF5 100%)", boxShadow: "0 18px 30px -18px rgba(80,30,110,0.55), inset 0 0 0 1px rgba(155, 95, 200, 0.18)" }}
+                animate={stat.key === "s" ? { scale: [1, 1.04, 1] } : undefined}
+                transition={stat.key === "s" ? { duration: 1, repeat: Infinity, ease: "easeInOut" } : undefined}
+              />
+              <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full -rotate-0">
+                <defs>
+                  <linearGradient id={`ring-${stat.key}`} x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#C9A3E6" />
+                    <stop offset="100%" stopColor="#6A2C91" />
+                  </linearGradient>
+                </defs>
+                <circle cx="50" cy="50" r={R} fill="none" stroke="rgba(155, 95, 200, 0.15)" strokeWidth="3" />
+                <circle cx="50" cy="50" r={R} fill="none" stroke="rgba(155, 95, 200, 0.35)" strokeWidth="0.6" strokeDasharray="1 3.2" transform="scale(1.1) translate(-4.5 -4.5)" />
+                <motion.circle
+                  cx="50" cy="50" r={R} fill="none"
+                  stroke={`url(#ring-${stat.key})`} strokeWidth="3.4" strokeLinecap="round"
+                  strokeDasharray={C}
+                  initial={false}
+                  animate={{ strokeDashoffset: C * (1 - stat.progress) }}
+                  transition={{ duration: 0.8, ease: "easeOut" }}
+                  transform="rotate(-90 50 50)"
+                />
+                <motion.circle
+                  r="3.6" fill="#FFFBFF" stroke="#6A2C91" strokeWidth="1.6"
+                  initial={false}
+                  animate={{ cx: 50 + R * Math.cos(endAngle), cy: 50 + R * Math.sin(endAngle) }}
+                  transition={{ duration: 0.8, ease: "easeOut" }}
+                />
+              </svg>
+              <div className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden">
+                <div className="relative h-[1.15em] overflow-hidden" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 700, color: "#6A2C91", fontSize: "clamp(1.45rem,6.4vw,2.6rem)", lineHeight: 1.15 }}>
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    <motion.span
+                      key={display}
+                      className="block tabular-nums"
+                      initial={{ y: "100%", opacity: 0 }}
+                      animate={{ y: "0%", opacity: 1 }}
+                      exit={{ y: "-100%", opacity: 0 }}
+                      transition={{ duration: 0.45, ease: "easeOut" }}
+                    >
+                      {display}
+                    </motion.span>
+                  </AnimatePresence>
+                </div>
+              </div>
             </div>
-
-            <div
-              className={`absolute bottom-2 sm:bottom-3 md:bottom-4 left-1/2 -translate-x-1/2 w-[3px] h-[3px] sm:w-1 sm:h-1 md:w-1.5 md:h-1.5 rotate-45 ${isDark ? "bg-white/40" : "bg-[#d4af37]"
-                }`}
-            />
-          </div>
-        </motion.div>
-      ))}
+            <span className="mt-2 rounded-full px-2.5 py-0.5 text-[0.72rem] font-semibold sm:text-[0.85rem]" style={{ color: "#6A2C91", background: "rgba(201, 163, 230, 0.28)", border: "1px solid rgba(155, 95, 200, 0.25)" }}>
+              {stat.label}
+            </span>
+          </motion.div>
+        );
+      })}
     </div>
   );
 }
@@ -234,15 +309,15 @@ function Gallery({ lang = "si" }: { lang?: "si" | "en" }) {
           className="space-y-6 mb-10 md:mb-16 px-6"
         >
           <div className="flex flex-col items-center gap-4">
-            <span className="text-[#1b4332] font-bold tracking-[0.8em] text-sm md:text-base opacity-40 uppercase">
-              Captured Moments
+            <span className="text-[#6A2C91] font-bold tracking-[0.8em] text-sm md:text-base opacity-40 uppercase">
+              {lang === 'si' ? 'සුන්දර මොහොත්' : 'Captured Moments'}
             </span>
-            <div className="h-px w-16 bg-[#e6c555]/30" />
+            <div className="h-px w-16 bg-[#C9A3E6]/30" />
           </div>
-          <h2 className="text-5xl md:text-8xl bg-gradient-to-r from-[#b5932f] via-[#8f7322] to-[#b5932f] bg-clip-text text-transparent italic leading-none">
+          <h2 className="text-5xl md:text-8xl bg-gradient-to-r from-[#9B5FC8] via-[#6A2C91] to-[#9B5FC8] bg-clip-text text-transparent italic leading-none">
             සුන්දර මතක
           </h2>
-          <p className="text-[#8f7322]/70 text-sm md:text-base tracking-[0.3em] font-medium max-w-2xl mx-auto pt-2 leading-loose">
+          <p className="text-[#6A2C91]/70 text-sm md:text-base tracking-[0.3em] font-medium max-w-2xl mx-auto pt-2 leading-loose">
             අපගේ ආදර කතාවේ සුන්දරතම මොහොතක් ඔබ සමඟ බෙදා ගැනීමට අප සතුටින් බලා සිටිමු.
           </p>
         </motion.div>
@@ -262,7 +337,7 @@ function Gallery({ lang = "si" }: { lang?: "si" | "en" }) {
             {marqueeImages.map((img, i) => (
               <div
                 key={`${img}-${i}`}
-                className="relative w-[280px] h-[380px] md:w-[350px] md:h-[480px] shrink-0 overflow-hidden rounded-[2.5rem] shadow-[0_20px_50px_-15px_rgba(143,115,34,0.15)] group"
+                className="relative w-[280px] h-[380px] md:w-[350px] md:h-[480px] shrink-0 overflow-hidden rounded-[2.5rem] shadow-[0_20px_50px_-15px_rgba(106,44,145,0.15)] group"
               >
                 <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-700 z-10" />
                 <img
@@ -406,7 +481,7 @@ export default function WeddingInvitation() {
 
   return (
     <main
-      className={`dl-manel-bold h-[100dvh] w-full bg-[#E8E0CF] transition-all duration-1000 ${isOpened ? "overflow-y-auto overflow-x-hidden" : "overflow-hidden flex items-center justify-center"
+      className={`dl-manel-bold h-[100dvh] w-full bg-[#EFE6F5] transition-all duration-1000 ${isOpened ? "overflow-y-auto overflow-x-hidden" : "overflow-hidden flex items-center justify-center"
         } relative scroll-smooth`}
     >
       <FloatingPetals />
@@ -418,7 +493,7 @@ export default function WeddingInvitation() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, transition: { duration: 1.2 } }}
-            className="fixed inset-0 z-[100] overflow-hidden bg-[#F1EBDD] flex items-center justify-center"
+            className="fixed inset-0 z-[100] overflow-hidden bg-[#F5EEFA] flex items-center justify-center"
           >
             {isPlayingIntroVideo ? (
               <div className="fixed inset-0 z-[150] bg-black flex items-center justify-center overflow-hidden">
@@ -437,22 +512,52 @@ export default function WeddingInvitation() {
                   }}
                   onError={(e) => { console.error("Video error:", e); setIsOpened(true); }}
                 >
-                  <source src="/gemini_generated_video_4c130e0c.mp4" type="video/mp4" />
+                  <source src="/new/Bride_and_groom_walking_together_76b1d62b.mp4" type="video/mp4" />
                 </video>
 
               </div>
             ) : (
               <>
-                <div className="absolute inset-0 z-[1]" style={{ backgroundColor: "#F1EBDD", backgroundImage: 'url("/Ornate%20Countryside%20Parchment%20Frame.png")', backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundSize: "cover" }} />
-                
-                <div className="pointer-events-none absolute inset-0 overflow-hidden z-[2]" style={{ opacity: 0.16 }}>
-                  <div className="absolute top-1/2 right-0 h-[250vw] w-[250vw] -translate-y-1/2 translate-x-1/2 md:right-auto md:left-1/2 md:h-[min(200vw,1200px)] md:w-[min(200vw,1200px)] md:-translate-x-1/2">
-                    <motion.div 
-                      style={{ width: "100%", height: "100%" }}
-                      animate={{ rotate: 360 }}
-                      transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+                {/* Scroll photo background: a 1086x1448 box scaled to cover the screen, so the board text stays pinned to the cloth */}
+                <div className="absolute inset-0 z-[1] overflow-hidden bg-[#2E3A1F]">
+                  <div
+                    className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+                    style={{
+                      width: "max(100vw, calc(100dvh * 1086 / 1448))",
+                      height: "max(100dvh, calc(100vw * 1448 / 1086))",
+                      backgroundImage: 'url("/new/Golden%20Garden%20Invitation%20Scroll.png")',
+                      backgroundSize: "100% 100%",
+                      containerType: "inline-size",
+                    }}
+                  >
+                    {/* Hand-painted style text on the cloth board */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 1.4, delay: 0.3 }}
+                      className="absolute flex flex-col"
+                      style={{ left: "37.5%", width: "28%", top: "17%", height: "54%", color: "#5B2A86", textShadow: "0 1px 0 rgba(255,250,240,0.6)" }}
                     >
-                      <div aria-hidden="true" style={{ width: "100%", height: "100%", background: "linear-gradient(180deg, #D8B45F 0%, #B98A2F 55%, #8C6420 100%)", WebkitMaskImage: "url(/Gemini_Generated_Image_e4kwdre4kwdre4kw-removebg-preview.png)", maskImage: "url(/Gemini_Generated_Image_e4kwdre4kwdre4kw-removebg-preview.png)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskPosition: "center", maskPosition: "center" }}></div>
+                      {lang === 'si' ? (
+                        <>
+                          <p className="font-sinhala-name text-center" style={{ fontSize: "4.4cqw", lineHeight: 1.2, fontVariantLigatures: "none" }}>සුභ මංගලම්!</p>
+                          <p className="font-sinhala-name" style={{ marginTop: "9cqw", paddingLeft: "3cqw", fontSize: "5.2cqw", lineHeight: 1.2, fontVariantLigatures: "none" }}>තේජානි</p>
+                          <p className="font-sinhala-name" style={{ marginTop: "2.5cqw", paddingLeft: "13cqw", fontSize: "4cqw", lineHeight: 1.2 }}>සහ</p>
+                          <p className="font-sinhala-name" style={{ marginTop: "2.5cqw", paddingLeft: "9cqw", fontSize: "5.2cqw", lineHeight: 1.2, fontVariantLigatures: "none" }}>සඳුල</p>
+                        </>
+                      ) : (
+                        <>
+                          <p className="font-english-title text-center italic" style={{ fontSize: "4.2cqw", lineHeight: 1.15 }}>Subha Mangalam!</p>
+                          <p className="font-english-title italic" style={{ marginTop: "9cqw", paddingLeft: "3cqw", fontSize: "5.6cqw", lineHeight: 1.1 }}>Thejani</p>
+                          <p className="font-english-title italic" style={{ marginTop: "2cqw", paddingLeft: "13cqw", fontSize: "4.2cqw", lineHeight: 1.1 }}>&amp;</p>
+                          <p className="font-english-title italic" style={{ marginTop: "2cqw", paddingLeft: "10cqw", fontSize: "5.6cqw", lineHeight: 1.1 }}>Sandula</p>
+                        </>
+                      )}
+                      {guest && (
+                        <p className="mt-auto text-center" style={{ fontFamily: "'Cormorant Garamond', 'Noto Sans Sinhala', Georgia, serif", fontStyle: "italic", fontWeight: 600, fontSize: "2.6cqw", lineHeight: 1.3 }}>
+                          Dear {displayName(guest.name, guest.prefix)}
+                        </p>
+                      )}
                     </motion.div>
                   </div>
                 </div>
@@ -463,10 +568,10 @@ export default function WeddingInvitation() {
                   title="Toggle music"
                   className="absolute right-4 top-4 z-[110] grid h-11 w-11 place-items-center rounded-full transition-transform duration-200 hover:-translate-y-0.5 active:scale-90 sm:right-6 sm:top-6"
                   style={{
-                    background: "linear-gradient(135deg, rgb(122, 31, 26), rgb(92, 20, 15))",
-                    color: "rgb(232, 216, 164)",
-                    border: "1px solid rgba(92, 20, 15, 0.55)",
-                    boxShadow: "rgba(142, 116, 39, 0.6) 0px 14px 28px -14px"
+                    background: "linear-gradient(135deg, rgb(155, 95, 200), rgb(106, 44, 145))",
+                    color: "rgb(228, 211, 240)",
+                    border: "1px solid rgba(106, 44, 145, 0.55)",
+                    boxShadow: "rgba(106, 44, 145, 0.6) 0px 14px 28px -14px"
                   }}
                 >
                   <span className="relative grid place-items-center">
@@ -480,29 +585,14 @@ export default function WeddingInvitation() {
                         <circle cx="8" cy="18" r="4"></circle><path d="M12 18V2l7 4"></path>
                       </svg>
                     )}
-                    <span aria-hidden="true" className="absolute inset-[-8px] rounded-full" style={{ border: "1px solid rgba(232, 216, 164, 0.55)", transform: "scale(1.06328)" }}></span>
+                    <span aria-hidden="true" className="absolute inset-[-8px] rounded-full" style={{ border: "1px solid rgba(228, 211, 240, 0.55)", transform: "scale(1.06328)" }}></span>
                   </span>
                                 </button>
 
 
 
-                <div className="relative z-[105] flex flex-col items-center px-8 text-center" style={{ transform: "translateY(-4px)" }}>
-                  <div>
-                    <div aria-hidden="true" style={{ width: "min(56vw,260px)", height: "min(20vw,94px)", background: "linear-gradient(180deg, #D8B45F 0%, #B98A2F 55%, #8C6420 100%)", WebkitMaskImage: "url('/image-removebg-preview (4).png')", maskImage: "url('/image-removebg-preview (4).png')", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskPosition: "center", maskPosition: "center" }}></div>
-                  </div>
-
-                  {guest && (
-                    <p className="mt-6 max-w-[24ch]" style={{ fontFamily: "'Cormorant Garamond', 'Noto Sans Sinhala', Georgia, serif", fontStyle: "italic", fontWeight: 600, color: "#8C6420", fontSize: "clamp(1.3rem,5.2vw,1.7rem)", lineHeight: 1.35 }}>
-                      Dear {displayName(guest.name, guest.prefix)}
-                    </p>
-                  )}
-
-                  <p className={guest ? "mt-2" : "mt-7"} aria-label="සාදර ඇරයුමයි !">
-                    <span aria-hidden="true" className={lang === "si" ? "font-sinhala-name" : "font-english-title tracking-wide"} style={{ fontVariantLigatures: "none", color: "#8C6420", fontSize: "clamp(1.7rem,7vw,2.8rem)", lineHeight: 1.2 }}>{lang === 'si' ? 'සාදර ඇරයුමයි' : 'You\'re Invited'}</span>
-                    <span aria-hidden="true" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 700, color: "#8C6420", fontSize: "clamp(1.7rem,7vw,2.8rem)", lineHeight: 1.2 }}>{lang === 'si' ? ' !' : '!'}</span>
-                  </p>
-
-                  <button 
+                <div className="absolute inset-x-0 bottom-0 z-[105] flex flex-col items-center px-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center">
+                  <button
                     type="button" 
                     onClick={() => {
                       setHasStarted(true);
@@ -511,15 +601,15 @@ export default function WeddingInvitation() {
                         audioRef.current.play().then(() => setIsPlaying(true)).catch((err) => console.log("Audio play failed:", err));
                       }
                     }}
-                    className="mt-9 inline-flex cursor-pointer items-center gap-2 rounded-full px-7 py-1.5 text-[1.05rem] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95" 
-                    style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 600, color: "#FDF8EC", background: "linear-gradient(135deg, #B98A2F, #8C6420)", boxShadow: "0 12px 24px -12px rgba(120,86,30,0.7)" }}
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full px-7 py-1.5 text-[1.05rem] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95" 
+                    style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 600, color: "#FFFBFF", background: "linear-gradient(135deg, #9B5FC8, #6A2C91)", boxShadow: "0 12px 24px -12px rgba(80,30,110,0.7)" }}
                   >
                     {lang === 'si' ? 'ආරාධනය විවෘත කරන්න' : 'Open Invitation'}
                                     </button>
 
-                  <div className="flex items-center gap-0.5 rounded-full p-1 mt-6" role="group" aria-label="Invitation language" style={{ background: "rgba(255, 253, 246, 0.9)", border: "1px solid rgba(185, 138, 47, 0.45)", boxShadow: "0 10px 24px -12px rgba(120,86,30,0.5)", backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)" }}>
-                    <button onClick={() => setLang('si')} type="button" aria-pressed={lang === 'si'} className="rounded-full px-3 py-1 text-[0.78rem] font-semibold transition-colors" style={lang === 'si' ? { fontFamily: `${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, background: "linear-gradient(135deg, #B98A2F, #8C6420)", color: "#FDF8EC" } : { fontFamily: `${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, background: "transparent", color: "#8C6420" }}>සිං</button>
-                    <button onClick={() => setLang('en')} type="button" aria-pressed={lang === 'en'} className="rounded-full px-3 py-1 text-[0.78rem] font-semibold transition-colors" style={lang === 'en' ? { fontFamily: "'Montserrat', sans-serif", background: "linear-gradient(135deg, #B98A2F, #8C6420)", color: "#FDF8EC" } : { fontFamily: "'Montserrat', sans-serif", background: "transparent", color: "#8C6420" }}>EN</button>
+                  <div className="flex items-center gap-0.5 rounded-full p-1 mt-6" role="group" aria-label="Invitation language" style={{ background: "rgba(253, 250, 255, 0.9)", border: "1px solid rgba(155, 95, 200, 0.45)", boxShadow: "0 10px 24px -12px rgba(80,30,110,0.5)", backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)" }}>
+                    <button onClick={() => setLang('si')} type="button" aria-pressed={lang === 'si'} className="rounded-full px-3 py-1 text-[0.78rem] font-semibold transition-colors" style={lang === 'si' ? { fontFamily: `${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, background: "linear-gradient(135deg, #9B5FC8, #6A2C91)", color: "#FFFBFF" } : { fontFamily: `${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, background: "transparent", color: "#6A2C91" }}>සිං</button>
+                    <button onClick={() => setLang('en')} type="button" aria-pressed={lang === 'en'} className="rounded-full px-3 py-1 text-[0.78rem] font-semibold transition-colors" style={lang === 'en' ? { fontFamily: "'Montserrat', sans-serif", background: "linear-gradient(135deg, #9B5FC8, #6A2C91)", color: "#FFFBFF" } : { fontFamily: "'Montserrat', sans-serif", background: "transparent", color: "#6A2C91" }}>EN</button>
                   </div>
                 </div>
               </>
@@ -531,14 +621,13 @@ export default function WeddingInvitation() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             className="website-shell relative z-20 w-full"
-            style={{ background: 'url("/Gemini_Generated_Image_axw9l3axw9l3axw9.jpg") center/cover fixed no-repeat' }}
+            style={{ background: "linear-gradient(180deg, #F5EEFA 0%, #EFE4F7 50%, #F5EEFA 100%)" }}
           >
-            <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[15]" style={{ backgroundImage: `url("${THEME_WATERMARK_IMAGE}")`, backgroundSize: "cover", backgroundPosition: "62% center", backgroundRepeat: "no-repeat", opacity: 0.16, mixBlendMode: "multiply" }}></div>
             <motion.button
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               onClick={() => setLang(l => l === 'si' ? 'en' : 'si')}
-              className="fixed top-6 left-6 z-50 bg-white/80 backdrop-blur-md px-4 py-3 rounded-full shadow-lg text-[#8f7322] hover:bg-emerald-50 transition-colors font-bold tracking-widest text-[11px]"
+              className="fixed top-6 left-6 z-50 bg-white/80 backdrop-blur-md px-4 py-3 rounded-full shadow-lg text-[#6A2C91] hover:bg-purple-50 transition-colors font-bold tracking-widest text-[11px]"
             >
               {lang === 'si' ? 'EN' : 'සිංහල'}
             </motion.button>
@@ -546,237 +635,221 @@ export default function WeddingInvitation() {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               onClick={closeWebsite}
-              className="fixed top-6 right-6 z-50 bg-white/80 backdrop-blur-md p-3 rounded-full shadow-lg text-[#8f7322] hover:bg-emerald-50 transition-colors"
+              className="fixed top-6 right-6 z-50 bg-white/80 backdrop-blur-md p-3 rounded-full shadow-lg text-[#6A2C91] hover:bg-purple-50 transition-colors"
             >
               <div className="flex flex-col items-center">
                 <div className="text-[11px] tracking-widest font-bold">{lang === 'si' ? 'වසා දමන්න' : 'Close'}</div>
               </div>
             </motion.button>
 
-            <section id="hero" className="relative overflow-hidden pb-0 bg-[#F1EBDD]">
-              <div className="pointer-events-none relative mx-auto flex justify-center" aria-hidden="true">
-                <div style={{ width: "min(72vw, 520px)", height: "min(72vw, 520px)", marginTop: "calc(-0.5 * min(72vw, 520px))", animation: "spin-slow 40s linear infinite" }}>
-                  <div aria-hidden="true" style={{ width: "100%", height: "100%", opacity: 0.9, background: "linear-gradient(180deg, #D8B45F 0%, #B98A2F 55%, #8C6420 100%)", WebkitMaskImage: "url(/Gemini_Generated_Image_e4kwdre4kwdre4kw-removebg-preview.png)", maskImage: "url(/Gemini_Generated_Image_e4kwdre4kwdre4kw-removebg-preview.png)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskPosition: "center", maskPosition: "center" }}></div>
-                </div>
-              </div>
-              
-              <div className="relative mx-auto max-w-2xl px-6 text-center sm:px-8 pb-12 z-10 mt-6">
-                {guest && (
-                  <GuestInvite name={displayName(guest.name, guest.prefix)} lang={lang} className="mb-5" />
-                )}
-                <div>
-                  <h1 aria-label="සාදර ඇරයුමයි !" className="-mt-1" style={{ fontSize: "clamp(2.1rem,8.5vw,3.4rem)", lineHeight: 1.25, backgroundImage: "linear-gradient(170deg, #D8B45F 0%, #B98A2F 45%, #8C6420 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>
-                    <span aria-hidden="true" className={lang === "si" ? "font-sinhala-name" : "font-english-title tracking-wide"} style={{ fontVariantLigatures: "none" }}>{lang === 'si' ? 'සාදර ඇරයුමයි' : 'You\'re Invited'}</span>
-                    <span aria-hidden="true" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif", fontWeight: 600 }}> !</span>
+            <section id="hero" className="relative overflow-hidden" style={{ background: "linear-gradient(180deg, #EBDDF6 0%, #E3D0F2 100%)" }}>
+              {/* Lavender lotus artwork, shown whole; text is placed in its white panels with cqw units so it scales with the image */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 1.2, ease: "easeOut" }}
+                className="relative mx-auto w-full max-w-[520px] text-center"
+                style={{ aspectRatio: "941 / 1672", backgroundImage: 'url("/new/Lavender%20Lotus%20Wedding%20Elegance.png")', backgroundSize: "100% 100%", containerType: "inline-size" }}
+              >
+                {/* Top panel: welcome + title */}
+                <div className="absolute flex flex-col items-center justify-center" style={{ left: "12%", right: "12%", top: "12.5%", height: "20%" }}>
+                  <span className="block" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 600, color: "#9B5FC8", fontSize: "4cqw", letterSpacing: "0.12em" }}>
+                    {lang === 'si' ? 'සාදර ඇරයුමයි' : "You're Invited"}
+                  </span>
+                  <h1 aria-label={lang === 'si' ? 'විවාහ ගිවිසගැනීමේ උත්සවය' : 'Engagement Ceremony'} className="mt-[3cqw]" style={{ fontSize: "9cqw", lineHeight: 1.35, color: "#6A2C91" }}>
+                    <span aria-hidden="true" className={lang === "si" ? "font-hero-sinhala" : "font-english-title tracking-wide"} style={{ fontVariantLigatures: "none" }}>{lang === 'si' ? <>විවාහ ගිවිසගැනීමේ<br />උත්සවය</> : <>Engagement<br />Ceremony</>}</span>
                   </h1>
                 </div>
-                
-                <div className="mt-7 grid grid-cols-2 gap-5 sm:gap-10">
-                  <div className="flex flex-col items-center gap-3">
-                    <p className="text-[0.95rem] leading-[1.8] sm:text-base text-[#5A4A33] whitespace-pre-line text-center" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>
-                      {lang === 'si' ? `කරුණාරත්න මහතා සහ
-                      මහත්මිය
-                      යන දෙපළගේ
-                      ආදරණීය දියණිය` : `Loving daughter of
-                      Mr. & Mrs.
-                      Karunarathna`}
+
+                {/* Middle panel: bride (left of the rings) and groom (right) */}
+                  <div className="absolute flex flex-col items-center justify-center text-center" style={{ left: "12%", top: "36.5%", height: "21.5%", width: "33%" }}>
+                    <p className="whitespace-pre" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif", color: "#4A3358", fontSize: "3.3cqw", lineHeight: 1.75 }}>
+                      {lang === 'si' ? `කරුණාරත්න
+මහතා සහ මහත්මිය
+යන දෙපළගේ
+ආදරණීය දියණිය` : `Loving daughter of
+Mr. & Mrs.
+Karunarathna`}
                     </p>
-                    <p className="mt-auto" aria-label={lang === 'si' ? INVITATION.couple.brideFull : 'Janani Karunarathna'}>
-                      <span aria-hidden="true" className={lang === "si" ? "font-sinhala-name whitespace-nowrap" : "font-english-title tracking-wide whitespace-nowrap"} style={{ fontVariantLigatures: "none", color: "#8C6420", fontSize: "clamp(1.4rem,4.2vw,2rem)", lineHeight: 1.15 }}>
-                        {lang === 'si' ? 'ජනනි' : 'Janani'}
+                    <p className="mt-[2.5cqw]" aria-label={lang === 'si' ? INVITATION.couple.brideFull : 'Thejani Karunarathna'}>
+                      <span aria-hidden="true" className={lang === "si" ? "font-hero-sinhala whitespace-nowrap" : "font-english-title tracking-wide whitespace-nowrap"} style={{ fontVariantLigatures: "none", fontSize: "8cqw", lineHeight: 1.2, color: "#6A2C91" }}>
+                        {lang === 'si' ? INVITATION.couple.bride : 'Thejani'}
                       </span>
                     </p>
                   </div>
-                  <div className="flex flex-col items-center gap-3">
-                    <p className="text-[0.95rem] leading-[1.8] sm:text-base text-[#5A4A33] whitespace-pre-line text-center" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>
-                      {lang === 'si' ? `පරගොඩ ලියනගේ මහතා සහ
-                      මහත්මිය
-                      යන දෙපළගේ
-                      ආදරණීය පුත්‍රයා` : `Loving son of
-                      Mr. & Mrs.
-                      Paragoda Liyanage`}
+                  <div className="absolute flex flex-col items-center justify-center text-center" style={{ right: "12%", top: "36.5%", height: "21.5%", width: "33%" }}>
+                    <p className="whitespace-pre" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif", color: "#4A3358", fontSize: "3.3cqw", lineHeight: 1.75 }}>
+                      {lang === 'si' ? `පරගොඩ ලියනගේ
+මහතා සහ මහත්මිය
+යන දෙපළගේ
+ආදරණීය පුත්‍රයා` : `Loving son of
+Mr. & Mrs.
+Paragoda Liyanage`}
                     </p>
-                    <p className="mt-auto" aria-label={lang === 'si' ? INVITATION.couple.groomFull : 'Hasun Paragoda Liyanage'}>
-                      <span aria-hidden="true" className={lang === "si" ? "font-sinhala-name block text-center" : "font-english-title tracking-wide block text-center"} style={{ fontVariantLigatures: "none", color: "#8C6420", fontSize: "clamp(1.4rem,4.2vw,2rem)", lineHeight: 1.15 }}>
-                        {lang === 'si' ? 'හසුන්' : 'Hasun'}
+                    <p className="mt-[2.5cqw]" aria-label={lang === 'si' ? INVITATION.couple.groomFull : 'Sandula Paragoda Liyanage'}>
+                      <span aria-hidden="true" className={lang === "si" ? "font-hero-sinhala whitespace-nowrap" : "font-english-title tracking-wide whitespace-nowrap"} style={{ fontVariantLigatures: "none", fontSize: "8cqw", lineHeight: 1.2, color: "#6A2C91" }}>
+                        {lang === 'si' ? INVITATION.couple.groom : 'Sandula'}
                       </span>
                     </p>
                   </div>
+              </motion.div>
+            </section>
+
+            <section id="invitation" className="relative z-10 w-full px-6 py-14 sm:py-20" style={{ background: "linear-gradient(180deg, #E3D0F2 0%, #F5EEFA 40%, #F5EEFA 100%)" }}>
+              <div className="relative mx-auto max-w-2xl text-center">
+                {guest && (
+                  <GuestInvite name={displayName(guest.name, guest.prefix)} lang={lang} className="mb-6" />
+                )}
+                <div className="mx-auto max-w-[34ch] rounded-[1.5rem] px-5 py-5" style={{ background: "rgba(252, 248, 255, 0.7)", border: "1px solid rgba(155, 95, 200, 0.3)" }}>
+                  <p className="whitespace-pre-line text-[1.05rem] leading-[2] text-[#5B2A86]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontStyle: lang === 'en' ? "italic" : "normal", fontWeight: 600 }}>
+                    {lang === 'si' ? `උතුම් ප්‍රාර්ථනා පොකුරු මල් හිත තියාන
+පසන් හැඟුම් එක් කොට බිඟු යුවල
+දෑගීලි බැදෙනා වසත් සම උයනට,
+ආදරෙන් ආරාධනා` : `Holding bouquets of noble wishes in our hearts,
+two bees uniting their joyful feelings,
+to the spring-like garden where fingers entwine,
+we invite you with love.`}
+                  </p>
                 </div>
-                
-                <div className="relative mx-auto mt-7 w-[min(84%,440px)]">
-                  <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ width: "150%", height: "128%", zIndex: 0, background: "radial-gradient(60% 58% at 50% 46%, rgba(252, 248, 238, 0.96) 0%, rgba(252, 248, 238, 0.85) 38%, rgba(252, 248, 238, 0.5) 62%, rgba(252, 248, 238, 0) 82%)" }}></div>
-                  <div aria-hidden="true" className="pointer-events-none absolute bottom-[8%] left-1/2 -translate-x-1/2" style={{ width: "62%", height: "9%", zIndex: 1, borderRadius: "50%", background: "radial-gradient(50% 50% at 50% 50%, rgba(140, 100, 32, 0.22) 0%, rgba(140, 100, 32, 0) 70%)", filter: "blur(4px)" }}></div>
-                  <img src="/ChatGPT%20Image%20Sep%2023,%202026,%2002_48_11%20AM.png" alt={lang === 'si' ? 'ජනනි සහ හසුන්' : 'Janani & Hasun'} loading="eager" draggable="false" className="relative z-[2] w-full select-none rounded-[2rem] object-cover" />
-                </div>
-                
-                <p className="mx-auto mt-6 max-w-[36ch] text-[1.02rem] leading-[1.9] text-[#5A4A33]" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>
-                  {lang === 'si' ? 'චාරිත්‍රානුකූලව අතිනත ගැනීමේ ප්‍රීතිය නිමිත්තෙන්' : 'On the joyous occasion of their marriage'}
+
+                <p className="mx-auto mt-7 max-w-[30ch] text-[1.12rem] leading-[1.9] text-[#4A3358]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 600 }}>
+                  {lang === 'si' ? <>මෙම ආදරණීය විවාහ ගිවිසගැනීමේ උත්සවයට<br />ආදරයෙන් ආරාධනා කරමු</> : <>To this cherished engagement ceremony,<br />we lovingly invite you</>}
                 </p>
-                
-                <div className="mt-4">
-                  <div style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 600, color: "#8C6420", fontSize: "clamp(1.3rem,3.4vw,1.8rem)", letterSpacing: "0.18em" }}>
-                    2026
+
+                <div className="mt-8">
+                  <div style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 600, color: "#6A2C91", fontSize: "clamp(1.3rem,3.4vw,1.8rem)", letterSpacing: "0.18em" }}>
+                    2027
                   </div>
                   <div className="mx-auto mt-1.5 flex max-w-md items-center justify-center gap-4 sm:gap-6">
-                    <span className="flex-1 py-1.5 text-center text-[#5A4A33] font-bold" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif", fontSize: "clamp(1.05rem,2.8vw,1.3rem)", borderTop: "1.5px solid rgba(140, 100, 32, 0.85)", borderBottom: "1.5px solid rgba(140, 100, 32, 0.85)" }}>
-                      {lang === 'si' ? 'දෙසැම්බර්' : 'December'}
+                    <span className="flex-1 py-1.5 text-center text-[#4A3358] font-bold" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif", fontSize: "clamp(1.05rem,2.8vw,1.3rem)", borderTop: "1.5px solid rgba(106, 44, 145, 0.85)", borderBottom: "1.5px solid rgba(106, 44, 145, 0.85)" }}>
+                      {lang === 'si' ? 'අප්‍රේල්' : 'April'}
                     </span>
-                    <span style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 700, color: "#8C6420", fontSize: "clamp(3rem,10vw,4.4rem)", lineHeight: 0.95 }}>
-                      10
+                    <span style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 700, color: "#6A2C91", fontSize: "clamp(3rem,10vw,4.4rem)", lineHeight: 0.95 }}>
+                      04
                     </span>
-                    <span className="flex-1 py-1.5 text-center text-[#5A4A33] font-bold" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif", fontSize: "clamp(1.05rem,2.8vw,1.3rem)", borderTop: "1.5px solid rgba(140, 100, 32, 0.85)", borderBottom: "1.5px solid rgba(140, 100, 32, 0.85)" }}>
-                      {lang === 'si' ? 'බ්‍රහස්පතින්දා' : 'Thursday'}
+                    <span className="flex-1 py-1.5 text-center text-[#4A3358] font-bold" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif", fontSize: "clamp(1.05rem,2.8vw,1.3rem)", borderTop: "1.5px solid rgba(106, 44, 145, 0.85)", borderBottom: "1.5px solid rgba(106, 44, 145, 0.85)" }}>
+                      {lang === 'si' ? 'ඉරිදා' : 'Sunday'}
                     </span>
                   </div>
-                  <div className="mt-2.5 text-[1rem] text-[#5A4A33]" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>
-                    {lang === 'si' ? 'උදෑසන 8:00 සිට හවස 4:00 දක්වා' : 'From 8:00 AM until 4:00 PM'}
+                  <div className="mt-2.5 text-[1rem] text-[#4A3358]" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>
+                    {lang === 'si' ? 'උදෑසන 9:00 සිට' : 'From 9:00 AM onwards'}
                   </div>
-                  <p className="mt-1 text-[0.92rem]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#8A7A60" }}>
-                    {lang === 'si' ? `(පෝරුවේ චාරිත්‍ර ${INVITATION.time.ceremonyStart} ට)` : `(Poruwa Ceremony at 9:30 A.M.)`}
+                  <p className="mt-1 text-[0.92rem]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#7E6A8C" }}>
+                    {lang === 'si' ? `(මුදු මාරු කිරීම ${INVITATION.time.ringExchange.si} ට)` : `(Ring Exchange at ${INVITATION.time.ringExchange.en})`}
                   </p>
                 </div>
-                
+
                 <div className="mt-6 flex flex-col items-center gap-1.5">
-                  <p className="font-bold text-[#5A4A33]" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif", fontSize: "clamp(1.1rem,3vw,1.35rem)" }}>
-                    {INVITATION.venue.name}
+                  <p className="flex items-center gap-2 font-bold text-[#6A2C91]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontSize: "clamp(1.2rem,3.2vw,1.45rem)" }}>
+                    <MapPin className="h-5 w-5" /> {lang === 'si' ? INVITATION.venue.name : INVITATION.venue.nameEn}
                   </p>
-                  <p className="font-bold text-[#5A4A33]" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif", fontSize: "clamp(1rem,2.6vw,1.15rem)" }}>
-                    {INVITATION.venue.hotel}
-                  </p>
-                  <p className="max-w-[40ch] text-[1rem] leading-[1.85] text-[#5A4A33]" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>
-                    {lang === 'si' ? 'හෝටල් පරිශ්‍රයේ දී පැවැත්වෙන මංගල උත්සවයට' : 'to the wedding reception held at the hotel premises'}
-                  </p>
-                  <p className="max-w-[40ch] text-[1rem] leading-[1.85] text-[#5A4A33]" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>
-                    {lang === 'si' ? 'ඔබට අපි ගෞරවයෙන් ආරාධනා කරන්නෙමු.' : 'We respectfully invite you.'}
+                  <p className="max-w-[40ch] text-[1rem] leading-[1.85] text-[#4A3358]" style={{ fontFamily: "'Noto Sans Sinhala', sans-serif" }}>
+                    {lang === 'si' ? INVITATION.venue.address : INVITATION.venue.addressEn}
                   </p>
                 </div>
               </div>
             </section>
 
-            <section className="relative w-full bg-[#F1EBDD] pt-12 md:pt-16 pb-16 flex flex-col items-center overflow-hidden border-t border-[#8C6420]/10">
-              <div className="relative mx-auto max-w-2xl text-center z-10 px-6 w-full">
-                <span className="mb-2 block text-[0.66rem] uppercase tracking-[0.34em]" style={{ fontFamily: "'Montserrat', sans-serif", color: "#B98A2F" }}>
-                  Countdown
-                </span>
+            <section className="relative w-full pt-12 md:pt-16 pb-16 flex flex-col items-center overflow-hidden border-t border-[#6A2C91]/10" style={{ background: "radial-gradient(90% 70% at 50% 60%, #FBF6FF 0%, #F3E8FA 60%, #EBDCF5 100%)" }}>
+              <motion.div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[40%]" initial={{ opacity: 0, scale: 0.6 }} whileInView={{ opacity: 0.13, scale: 1 }} viewport={{ once: true }} transition={{ duration: 1.8, ease: "easeOut" }}>
+                <LotusIcon size={520} petals={11} />
+              </motion.div>
+              <div className="relative mx-auto max-w-2xl text-center z-10 px-4 w-full">
                 
-                <h2 style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 700, color: "#8C6420", fontSize: "clamp(1.6rem,4vw,2.3rem)" }}>
+                <h2 style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 700, color: "#6A2C91", fontSize: "clamp(1.6rem,4vw,2.3rem)" }}>
                   {lang === 'si' ? 'අපේ සුබ දවස උදා වීමට...' : 'Until our special day...'}
                 </h2>
                 
-                <div aria-hidden="true" className="mt-3" style={{ width: "120px", aspectRatio: "2100 / 756", margin: "0 auto", background: "linear-gradient(180deg, #D8B45F 0%, #B98A2F 55%, #8C6420 100%)", WebkitMaskImage: "url(/lotus-mandala/lotus-flourish.svg)", maskImage: "url(/lotus-mandala/lotus-flourish.svg)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskPosition: "center", maskPosition: "center" }}></div>
+                <div aria-hidden="true" className="mt-3" style={{ width: "120px", aspectRatio: "2100 / 756", margin: "0 auto", background: "linear-gradient(180deg, #C9A3E6 0%, #9B5FC8 55%, #6A2C91 100%)", WebkitMaskImage: "url(/lotus-mandala/lotus-flourish.svg)", maskImage: "url(/lotus-mandala/lotus-flourish.svg)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskPosition: "center", maskPosition: "center" }}></div>
                 
                 <div className="mt-2 mb-8 w-full flex justify-center">
                   <CountdownTimer isDark={false} lang={lang} />
                 </div>
                 
-                <p className="mt-8 text-[0.95rem] font-bold" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#8A7A60" }}>
-                  {lang === 'si' ? '2026 දෙසැම්බර් 10 බ්‍රහස්පතින්දා' : 'Thursday, December 10, 2026'}
+                <p className="mt-8 text-[0.95rem] font-bold" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#7E6A8C" }}>
+                  {lang === 'si' ? '2027 අප්‍රේල් 04 ඉරිදා' : 'Sunday, April 4, 2027'}
                 </p>
               </div>
             </section>
 
-            <section id="events" className="relative mx-auto w-full px-6 py-16 sm:px-7 sm:py-24"
-              style={{
-                backgroundImage: 'url("/vintage_paper.png")',
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                backgroundRepeat: 'no-repeat'
-              }}>
+            <section id="events" className="relative mx-auto w-full px-6 py-16 sm:px-7 sm:py-24">
               <div className="mb-10 text-center sm:mb-14">
-                <span className="mb-2 block text-[0.66rem] uppercase" style={{ color: "#B98A2F", fontFamily: "'Montserrat', sans-serif", letterSpacing: "0.34em" }}>
-                  Event Details
-                </span>
-                <h2 className="leading-tight" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 700, color: "#8C6420", fontSize: "clamp(1.7rem,4.2vw,2.6rem)" }}>
-                  {lang === 'si' ? 'උත්සව විස්තර' : 'Event Details'}
+                <h2 className="leading-tight" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 700, color: "#6A2C91", fontSize: "clamp(1.7rem,4.2vw,2.6rem)" }}>
+                  {lang === 'si' ? 'උත්සව පිළිවෙල' : 'Timeline'}
                 </h2>
-                <div aria-hidden="true" className="mt-3" style={{ width: "120px", aspectRatio: "2100 / 756", margin: "0 auto", background: "linear-gradient(180deg, #D8B45F 0%, #B98A2F 55%, #8C6420 100%)", WebkitMaskImage: "url(/lotus-mandala/lotus-flourish.svg)", maskImage: "url(/lotus-mandala/lotus-flourish.svg)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskPosition: "center", maskPosition: "center" }}></div>
+                <div aria-hidden="true" className="mt-3" style={{ width: "120px", aspectRatio: "2100 / 756", margin: "0 auto", background: "linear-gradient(180deg, #C9A3E6 0%, #9B5FC8 55%, #6A2C91 100%)", WebkitMaskImage: "url(/lotus-mandala/lotus-flourish.svg)", maskImage: "url(/lotus-mandala/lotus-flourish.svg)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskPosition: "center", maskPosition: "center" }}></div>
               </div>
               
-              <div className="mx-auto flex max-w-4xl flex-wrap justify-center gap-5 sm:gap-8 relative z-10">
-                <div className="group flex w-full flex-col items-center gap-2 px-8 pb-10 pt-12 text-center sm:w-[calc((100%-2rem)/2)]" style={{ background: "rgb(252, 248, 238)", border: "1px solid rgba(185, 138, 47, 0.35)", borderRadius: "999px 999px 18px 18px", boxShadow: "rgba(120, 86, 30, 0.45) 0px 16px 36px -26px" }}>
-                  <span className="mb-1 grid h-16 w-16 place-items-center rounded-full transition-transform duration-300 group-hover:scale-110" style={{ background: "linear-gradient(150deg, #D8B45F, #B98A2F 55%, #8C6420)", color: "#FDF8EC", boxShadow: "0 10px 20px -10px rgba(120,86,30,0.7)" }}>
-                    <MapPin className="w-7 h-7 text-[#FDF8EC]" />
-                  </span>
-                  <h3 style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 700, color: "#8C6420", fontSize: "clamp(1.15rem,3vw,1.4rem)", lineHeight: 1.3 }}>
-                    {lang === 'si' ? 'මංගල උත්සවය සහ පෝරුවේ චාරිත්‍රය' : 'Wedding Reception & Poruwa Ceremony'}
-                  </h3>
-                  <div style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#5A4A33", fontSize: "clamp(0.98rem,2.4vw,1.08rem)" }}>
-                    {INVITATION.venue.name} – {INVITATION.venue.hotel}
+              <div className="relative mx-auto max-w-3xl z-10 flex flex-col gap-12 sm:gap-16">
+                <span aria-hidden="true" className="absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2" style={{ background: "linear-gradient(180deg, rgba(155, 95, 200, 0) 0%, rgba(155, 95, 200, 0.6) 15%, rgba(155, 95, 200, 0.6) 85%, rgba(155, 95, 200, 0) 100%)" }}></span>
+                {/* Engagement */}
+                <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.8 }} className="relative grid grid-cols-2 items-center gap-4 sm:gap-10">
+                  <span aria-hidden="true" className="absolute left-1/2 top-1/2 z-[2] h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: "linear-gradient(135deg, #C9A3E6, #6A2C91)", boxShadow: "0 0 0 5px rgba(201, 163, 230, 0.35)" }}></span>
+                  <div className="order-1 flex justify-center">
+                    <div className="relative w-full max-w-[300px]">
+                      <div aria-hidden="true" className="absolute inset-0 rounded-full" style={{ background: "radial-gradient(50% 50% at 50% 55%, rgba(201, 163, 230, 0.5) 0%, rgba(201, 163, 230, 0) 72%)" }}></div>
+                      <img src="/new/Blue%20Wedding%20Ring%20Exchange.png" alt={lang === 'si' ? 'විවාහ ගිවිසගැනීම' : 'Engagement'} loading="lazy" draggable="false" className="relative w-full select-none" />
+                    </div>
                   </div>
-                  <span className="my-1.5 h-px w-10" style={{ background: "#D8B45F" }} aria-hidden="true"></span>
-                  <p className="text-[0.95rem] leading-[1.8]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#8A7A60" }}>
-                    {lang === 'si' ? 'පෝරුවේ චාරිත්‍රය:' : 'Poruwa Ceremony:'} {lang === 'si' ? INVITATION.time.ceremonyStart : '9:30 A.M.'} {lang === 'si' ? 'ට' : ''}
-                  </p>
-                </div>
-              </div>
-              
-              <div className="mx-auto mt-12 max-w-md space-y-4 relative z-10">
-                <div className="relative">
-                  <div className="rounded-2xl overflow-hidden" style={{ background: "#FCF8EE", border: "1px solid rgba(185, 138, 47, 0.4)", boxShadow: "0 18px 38px -28px rgba(140, 100, 32, 0.35)" }}>
-                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+of+Janani+and+Hasun&dates=20261210T023000Z/20261210T103000Z&details=Join+us+to+celebrate+the+wedding+of+Janani+and+Hasun!&location=The+Golden+Crown+Ballroom,+Heritage+Hotel+Anuradhapura,+Sri+Lanka" target="_blank" rel="noopener noreferrer" className="w-full flex items-center text-left transition-colors hover:bg-white/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 gap-4 px-4 sm:px-5 py-4">
-                      <span className="flex-shrink-0 rounded-full flex items-center justify-center transition-colors w-10 h-10" style={{ background: "linear-gradient(135deg, #B98A2F, #8C6420)" }}>
-                        <Calendar className="w-5 h-5 text-[#FDF8EC]" />
-                      </span>
-                      <span className="flex-1 min-w-0">
-                        <span className="block leading-tight text-lg" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#8C6420" }}>{lang === 'si' ? 'දිනය සුරකින්න' : 'Save the Date'}</span>
-                        <span className="block text-xs mt-0.5" style={{ color: "rgba(90, 74, 51, 0.65)" }}>{lang === 'si' ? 'ඔබගේ දින දර්ශනයට එක් කරන්න' : 'Add to your calendar'}</span>
-                      </span>
-                      <span className="flex-shrink-0 rounded-full flex items-center justify-center w-8 h-8" style={{ backgroundColor: "rgba(140, 100, 32, 0.06)" }}>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chevron-right w-4 h-4" style={{ color: "rgb(140, 100, 32)" }}><path d="m9 18 6-6-6-6"></path></svg>
-                      </span>
-                    </a>
+                  <div className="order-2 text-left pl-2 sm:pl-4">
+                    <span className="inline-block rounded-full px-3 py-1 text-[0.8rem] font-semibold" style={{ fontFamily: "'Montserrat', sans-serif", background: "linear-gradient(135deg, #9B5FC8, #6A2C91)", color: "#FFFBFF" }}>
+                      {lang === 'si' ? INVITATION.time.ringExchange.si : INVITATION.time.ringExchange.en}
+                    </span>
+                    <h3 className="mt-2" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 700, color: "#6A2C91", fontSize: "clamp(1.15rem,3.4vw,1.6rem)", lineHeight: 1.3 }}>
+                      {lang === 'si' ? 'විවාහ ගිවිසගැනීම' : 'Engagement'}
+                    </h3>
+                    <p className="mt-1 text-[0.92rem] leading-[1.7]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#7E6A8C" }}>
+                      {lang === 'si' ? 'මුදු මාරු කිරීමේ සුබ මොහොත' : 'The auspicious ring exchange'}
+                    </p>
                   </div>
-                </div>
-
-                <div className="relative">
-                  <div className="rounded-2xl overflow-hidden" style={{ background: "#FCF8EE", border: "1px solid rgba(185, 138, 47, 0.4)", boxShadow: "0 18px 38px -28px rgba(140, 100, 32, 0.35)" }}>
-                    <a href={INVITATION.venue.googleMapsLink} target="_blank" rel="noopener noreferrer" className="w-full flex items-center text-left transition-colors hover:bg-white/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 gap-4 px-4 sm:px-5 py-4">
-                      <span className="flex-shrink-0 rounded-full flex items-center justify-center transition-colors w-10 h-10" style={{ background: "linear-gradient(135deg, #B98A2F, #8C6420)" }}>
-                        <MapPin className="w-5 h-5 text-[#FDF8EC]" />
-                      </span>
-                      <span className="flex-1 min-w-0">
-                        <span className="block leading-tight text-lg" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#8C6420" }}>Google Maps</span>
-                        <span className="block text-xs mt-0.5" style={{ color: "rgba(90, 74, 51, 0.65)" }}>{lang === 'si' ? 'ස්ථානය සොයා ගන්න' : 'Find the location'}</span>
-                      </span>
-                      <span className="flex-shrink-0 rounded-full flex items-center justify-center w-8 h-8" style={{ backgroundColor: "rgba(140, 100, 32, 0.06)" }}>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chevron-right w-4 h-4" style={{ color: "rgb(140, 100, 32)" }}><path d="m9 18 6-6-6-6"></path></svg>
-                      </span>
-                    </a>
+                </motion.div>
+                {/* Tea Table */}
+                <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.8 }} className="relative grid grid-cols-2 items-center gap-4 sm:gap-10">
+                  <span aria-hidden="true" className="absolute left-1/2 top-1/2 z-[2] h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: "linear-gradient(135deg, #C9A3E6, #6A2C91)", boxShadow: "0 0 0 5px rgba(201, 163, 230, 0.35)" }}></span>
+                  <div className="order-2 flex justify-center">
+                    <div className="relative w-full max-w-[300px]">
+                      <div aria-hidden="true" className="absolute inset-0 rounded-full" style={{ background: "radial-gradient(50% 50% at 50% 55%, rgba(201, 163, 230, 0.5) 0%, rgba(201, 163, 230, 0) 72%)" }}></div>
+                      <img src="/new/Couple%20Lighting%20a%20Traditional%20Brass%20Lamp.png" alt={lang === 'si' ? 'තේ මේසය' : 'Tea Table'} loading="lazy" draggable="false" className="relative w-full select-none" />
+                    </div>
                   </div>
-                </div>
+                  <div className="order-1 text-right pr-2 sm:pr-4">
+                    <span className="inline-block rounded-full px-3 py-1 text-[0.8rem] font-semibold" style={{ fontFamily: "'Montserrat', sans-serif", background: "linear-gradient(135deg, #9B5FC8, #6A2C91)", color: "#FFFBFF" }}>
+                      {lang === 'si' ? INVITATION.time.teaTable.si : INVITATION.time.teaTable.en}
+                    </span>
+                    <h3 className="mt-2" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 700, color: "#6A2C91", fontSize: "clamp(1.15rem,3.4vw,1.6rem)", lineHeight: 1.3 }}>
+                      {lang === 'si' ? 'තේ මේසය' : 'Tea Table'}
+                    </h3>
+                    <p className="mt-1 text-[0.92rem] leading-[1.7]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#7E6A8C" }}>
+                      {lang === 'si' ? 'පහන දැල්වීම සහ සාම්ප්‍රදායික තේ මේසය' : 'Lighting of the oil lamp & traditional tea table'}
+                    </p>
+                  </div>
+                </motion.div>
               </div>
             </section>
 
-            <section id="venue" className="mx-auto max-w-5xl px-6 py-9 sm:px-7 sm:py-12 relative z-10 w-full"
-              style={{
-                backgroundImage: 'url("/vintage_paper.png")',
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                backgroundRepeat: 'no-repeat'
-              }}>
+            <section id="venue" className="mx-auto max-w-5xl px-6 py-9 sm:px-7 sm:py-12 relative z-10 w-full">
               <div className="mb-10 text-center sm:mb-14">
-                <span className="mb-2 block text-[0.66rem] uppercase" style={{ color: "#B98A2F", fontFamily: "'Montserrat', sans-serif", letterSpacing: "0.34em" }}>Location</span>
-                <h2 className="leading-tight" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 700, color: "#8C6420", fontSize: "clamp(1.7rem,4.2vw,2.6rem)" }}>{lang === 'si' ? 'උත්සව ස්ථානය' : 'Venue Location'}</h2>
-                <div aria-hidden="true" className="mt-3" style={{ width: "120px", aspectRatio: "2100 / 756", margin: "0 auto", background: "linear-gradient(180deg, #D8B45F 0%, #B98A2F 55%, #8C6420 100%)", WebkitMaskImage: "url(/lotus-mandala/lotus-flourish.svg)", maskImage: "url(/lotus-mandala/lotus-flourish.svg)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskPosition: "center", maskPosition: "center" }}></div>
+                <h2 className="leading-tight" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 700, color: "#6A2C91", fontSize: "clamp(1.7rem,4.2vw,2.6rem)" }}>{lang === 'si' ? 'උත්සව ස්ථානය' : 'Venue Location'}</h2>
+                <div aria-hidden="true" className="mt-3" style={{ width: "120px", aspectRatio: "2100 / 756", margin: "0 auto", background: "linear-gradient(180deg, #C9A3E6 0%, #9B5FC8 55%, #6A2C91 100%)", WebkitMaskImage: "url(/lotus-mandala/lotus-flourish.svg)", maskImage: "url(/lotus-mandala/lotus-flourish.svg)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskPosition: "center", maskPosition: "center" }}></div>
               </div>
               <div className="flex flex-col gap-12 sm:gap-16">
                 <div className="grid items-stretch gap-5 sm:gap-8 md:grid-cols-[0.85fr_1.15fr]">
                   <div className="flex flex-col justify-center">
-                    <div className="flex flex-col items-center gap-3 px-8 py-9 text-center" style={{ background: "#FCF8EE", border: "1px solid rgba(185, 138, 47, 0.35)", borderRadius: "26px 26px 18px 18px", boxShadow: "0 16px 36px -26px rgba(120,86,30,0.45)" }}>
-                      <img src="/Gemini_Generated_Image_q2pohsq2pohsq2po.jpg" alt="The Golden Crown Ballroom" loading="lazy" draggable="false" className="mb-2 w-full max-w-[440px] select-none rounded-[14px]" style={{ opacity: 0.95 }} />
+                    <div className="flex flex-col items-center gap-3 px-8 py-9 text-center" style={{ background: "#FCF8FF", border: "1px solid rgba(155, 95, 200, 0.35)", borderRadius: "26px 26px 18px 18px", boxShadow: "0 16px 36px -26px rgba(80,30,110,0.45)" }}>
+                      <span className="mb-1 grid h-16 w-16 place-items-center rounded-full" style={{ background: "linear-gradient(150deg, #C9A3E6, #9B5FC8 55%, #6A2C91)", boxShadow: "0 10px 20px -10px rgba(80,30,110,0.7)" }}>
+                        <MapPin className="h-7 w-7 text-[#FFFBFF]" />
+                      </span>
                       <div className="flex flex-col gap-1">
-                        <span className="text-[0.62rem] uppercase tracking-[0.3em]" style={{ fontFamily: "'Montserrat', sans-serif", color: "#B98A2F" }}>Venue</span>
-                        <h3 style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 700, color: "#8C6420", fontSize: "1.2rem", lineHeight: 1.35 }}>The Golden Crown Ballroom</h3>
-                        <p className="text-[0.95rem]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#8A7A60" }}>{INVITATION.venue.hotel}, {INVITATION.venue.city}, Sri Lanka.</p>
+                        <h3 style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 700, color: "#6A2C91", fontSize: "1.2rem", lineHeight: 1.35 }}>{lang === 'si' ? INVITATION.venue.name : INVITATION.venue.nameEn}</h3>
+                        <p className="text-[0.95rem]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#7E6A8C" }}>{lang === 'si' ? INVITATION.venue.address : INVITATION.venue.addressEn}</p>
                       </div>
                     </div>
                   </div>
                   <div className="flex flex-col gap-4">
-                    <div className="relative min-h-[300px] flex-1 overflow-hidden" style={{ borderRadius: "18px", border: "1px solid rgba(185, 138, 47, 0.4)", boxShadow: "0 28px 56px -34px rgba(120,86,30,0.5)" }}>
-                      <iframe title="Map of The Golden Crown Ballroom" src={`https://maps.google.com/maps?q=${encodeURIComponent(INVITATION.venue.mapQuery)}&z=14&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="absolute inset-0 h-full w-full border-0" style={{ filter: "grayscale(0.2) saturate(0.9)" }}></iframe>
+                    <div className="relative min-h-[300px] flex-1 overflow-hidden" style={{ borderRadius: "18px", border: "1px solid rgba(155, 95, 200, 0.4)", boxShadow: "0 28px 56px -34px rgba(80,30,110,0.5)" }}>
+                      <iframe title="Map of the venue" src={`https://maps.google.com/maps?q=${encodeURIComponent(INVITATION.venue.mapQuery)}&z=14&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="absolute inset-0 h-full w-full border-0" style={{ filter: "grayscale(0.2) saturate(0.9)" }}></iframe>
                     </div>
-                    <a href={INVITATION.venue.googleMapsLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 self-center rounded-full px-7 py-3 text-[0.95rem] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 600, background: "linear-gradient(135deg, #B98A2F, #8C6420)", color: "#FDF8EC", boxShadow: "0 14px 26px -14px rgba(120,86,30,0.7)" }}>
+                    <a href={INVITATION.venue.googleMapsLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 self-center rounded-full px-7 py-3 text-[0.95rem] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 600, background: "linear-gradient(135deg, #9B5FC8, #6A2C91)", color: "#FFFBFF", boxShadow: "0 14px 26px -14px rgba(80,30,110,0.7)" }}>
                       <MapPin className="h-4 w-4" /> {lang === 'si' ? 'සිතියමෙන් බලන්න' : 'View on Map'}
                     </a>
                   </div>
@@ -785,29 +858,28 @@ export default function WeddingInvitation() {
             </section>
 
 
-            <section id="rsvp" className="px-6 py-9 sm:px-7 sm:py-12 relative z-10 w-full" style={{ background: "rgba(237, 223, 184, 0.4)" }}>
+            <section id="rsvp" className="px-6 py-9 sm:px-7 sm:py-12 relative z-10 w-full" style={{ background: "rgba(228, 211, 240, 0.4)" }}>
               <div className="mx-auto max-w-xl text-center">
-                <span className="mb-2 block text-[0.66rem] uppercase" style={{ color: "#B98A2F", fontFamily: "'Montserrat', sans-serif", letterSpacing: "0.34em" }}>RSVP</span>
-                <h2 style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 700, color: "#8C6420", fontSize: "clamp(1.6rem,4vw,2.3rem)" }}>{lang === 'si' ? 'පැමිණීම දන්වන්න' : 'RSVP'}</h2>
-                <div aria-hidden="true" className="mt-3" style={{ width: "120px", aspectRatio: "2100 / 756", margin: "0 auto", background: "linear-gradient(180deg, #D8B45F 0%, #B98A2F 55%, #8C6420 100%)", WebkitMaskImage: "url(/lotus-mandala/lotus-flourish.svg)", maskImage: "url(/lotus-mandala/lotus-flourish.svg)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskPosition: "center", maskPosition: "center" }}></div>
+                <h2 style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 700, color: "#6A2C91", fontSize: "clamp(1.6rem,4vw,2.3rem)" }}>{lang === 'si' ? 'පැමිණීම දන්වන්න' : 'RSVP'}</h2>
+                <div aria-hidden="true" className="mt-3" style={{ width: "120px", aspectRatio: "2100 / 756", margin: "0 auto", background: "linear-gradient(180deg, #C9A3E6 0%, #9B5FC8 55%, #6A2C91 100%)", WebkitMaskImage: "url(/lotus-mandala/lotus-flourish.svg)", maskImage: "url(/lotus-mandala/lotus-flourish.svg)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskPosition: "center", maskPosition: "center" }}></div>
                 
-                <p className="mx-auto mb-2 mt-5 max-w-[44ch] leading-[1.85]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#8A7A60" }}>
-                  {lang === 'si' ? 'ඔබගේ පැමිණීම අපට මහත් සතුටකි. කරුණාකර කලින් දන්වන්න.' : 'Your presence is our greatest joy. Please let us know in advance.'}
+                <p className="mx-auto mb-2 mt-5 max-w-[44ch] leading-[1.85]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#7E6A8C" }}>
+                  {lang === 'si' ? 'ඔබගේ පැමිණීම අපට මහත් සතුටකි.' : 'Your presence is our greatest joy.'}
                 </p>
-                <p className="mb-9 text-[0.95rem]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 600, color: "#8C6420" }}>
-                  {lang === 'si' ? 'කරුණාකර ඔබගේ පැමිණීම තහවුරු කරන්න' : 'Kindly confirm your attendance'}
+                <p className="mb-9 text-[0.95rem]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 600, color: "#6A2C91" }}>
+                  {lang === 'si' ? 'ඔබගේ පැමිණීම තහවුරු කරන්න' : 'Please confirm your attendance'}
                 </p>
                 
-                <form onSubmit={handleRsvpSubmit} className="rounded-[120px_120px_22px_22px] px-6 pb-10 pt-16 text-left sm:px-12 sm:pt-20" style={{ background: "#FCF8EE", border: "1px solid rgba(185, 138, 47, 0.4)", boxShadow: "0 30px 60px -40px rgba(120,86,30,0.45)" }}>
+                <form onSubmit={handleRsvpSubmit} className="rounded-[120px_120px_22px_22px] px-6 pb-10 pt-16 text-left sm:px-12 sm:pt-20" style={{ background: "#FCF8FF", border: "1px solid rgba(155, 95, 200, 0.4)", boxShadow: "0 30px 60px -40px rgba(80,30,110,0.45)" }}>
                   <div className="mb-5 flex flex-col gap-1.5">
-                    <label htmlFor="lm-name" className="text-[0.9rem]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 600, color: "#8C6420" }}>{lang === 'si' ? 'සම්පූර්ණ නම' : 'Full Name'}</label>
+                    <label htmlFor="lm-name" className="text-[0.9rem]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 600, color: "#6A2C91" }}>{lang === 'si' ? 'සම්පූර්ණ නම' : 'Full Name'}</label>
                     <input 
                       id="lm-name" 
                       type="text" 
                       required 
                       placeholder={lang === "si" ? "ඔබගේ නම" : "Your Name"} 
                       className="w-full px-4 py-3 focus:outline-none" 
-                      style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, background: "#FCF8EE", border: "1px solid rgba(185, 138, 47, 0.45)", borderRadius: "10px", color: "#5A4A33" }} 
+                      style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, background: "#FCF8FF", border: "1px solid rgba(155, 95, 200, 0.45)", borderRadius: "10px", color: "#4A3358" }} 
                       value={rsvpForm.name}
                       onChange={(e) => {
                         setRsvpStatus("idle");
@@ -817,7 +889,7 @@ export default function WeddingInvitation() {
                   </div>
                   
                   <div className="mb-5">
-                    <p className="mb-2.5 text-[0.9rem]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 600, color: "#8C6420" }}>{lang === 'si' ? 'සහභාගි වෙනවාද?' : 'Are you attending?'}</p>
+                    <p className="mb-2.5 text-[0.9rem]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 600, color: "#6A2C91" }}>{lang === 'si' ? 'සහභාගි වෙනවාද?' : 'Are you attending?'}</p>
                     <div className="flex gap-3">
                       <button 
                         type="button" 
@@ -828,9 +900,9 @@ export default function WeddingInvitation() {
                         className="flex-1 px-3 py-3.5 text-center transition-colors" 
                         style={{ 
                           borderRadius: "10px", 
-                          border: "1px solid rgba(185, 138, 47, 0.45)", 
-                          background: rsvpForm.guests !== "0" ? "linear-gradient(135deg, #B98A2F, #8C6420)" : "transparent",
-                          color: rsvpForm.guests !== "0" ? "#FDF8EC" : "#8A7A60",
+                          border: "1px solid rgba(155, 95, 200, 0.45)", 
+                          background: rsvpForm.guests !== "0" ? "linear-gradient(135deg, #9B5FC8, #6A2C91)" : "transparent",
+                          color: rsvpForm.guests !== "0" ? "#FFFBFF" : "#7E6A8C",
                           fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, 
                           fontWeight: 600 
                         }}>
@@ -845,9 +917,9 @@ export default function WeddingInvitation() {
                         className="flex-1 px-3 py-3.5 text-center transition-colors" 
                         style={{ 
                           borderRadius: "10px", 
-                          border: "1px solid rgba(185, 138, 47, 0.45)", 
-                          background: rsvpForm.guests === "0" ? "linear-gradient(135deg, #B98A2F, #8C6420)" : "transparent",
-                          color: rsvpForm.guests === "0" ? "#FDF8EC" : "#8A7A60",
+                          border: "1px solid rgba(155, 95, 200, 0.45)", 
+                          background: rsvpForm.guests === "0" ? "linear-gradient(135deg, #9B5FC8, #6A2C91)" : "transparent",
+                          color: rsvpForm.guests === "0" ? "#FFFBFF" : "#7E6A8C",
                           fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, 
                           fontWeight: 600 
                         }}>
@@ -864,7 +936,7 @@ export default function WeddingInvitation() {
                     </p>
                   )}
                   
-                  <button type="submit" disabled={rsvpStatus === "sending"} className="inline-flex w-full items-center justify-center gap-2.5 rounded-full py-4 text-[1.02rem] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95 disabled:opacity-60" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 700, background: "linear-gradient(135deg, #B98A2F, #8C6420)", color: "#FDF8EC", boxShadow: "0 14px 30px -12px rgba(120,86,30,0.6)" }}>
+                  <button type="submit" disabled={rsvpStatus === "sending"} className="inline-flex w-full items-center justify-center gap-2.5 rounded-full py-4 text-[1.02rem] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95 disabled:opacity-60" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 700, background: "linear-gradient(135deg, #9B5FC8, #6A2C91)", color: "#FFFBFF", boxShadow: "0 14px 30px -12px rgba(80,30,110,0.6)" }}>
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-send h-4 w-4" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg>
                     {rsvpStatus === "sending" ? (lang === "si" ? "යවමින්..." : "Sending...") : (lang === "si" ? "පිළිතුර යවන්න" : "Send RSVP")}
                   </button>
@@ -872,55 +944,45 @@ export default function WeddingInvitation() {
               </div>
             </section>
 
-            <section id="thank-you" className="relative z-10 w-full overflow-hidden px-6 py-16 sm:px-7 sm:py-24 bg-[#F1EBDD]">
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ backgroundImage: `url("${THEME_WATERMARK_IMAGE}")`, backgroundSize: "cover", backgroundPosition: "62% center", backgroundRepeat: "no-repeat", opacity: 0.32 }}></div>
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(70% 60% at 50% 50%, rgba(252, 248, 238, 0.92) 0%, rgba(252, 248, 238, 0.7) 55%, rgba(241, 235, 221, 0.35) 100%)" }}></div>
+            <section id="thank-you" className="relative z-10 w-full overflow-hidden px-6 py-16 sm:px-7 sm:py-24 bg-[#F5EEFA]">
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(70% 60% at 50% 50%, rgba(252, 248, 255, 0.92) 0%, rgba(252, 248, 255, 0.7) 55%, rgba(245, 238, 250, 0.35) 100%)" }}></div>
               <div className="relative mx-auto max-w-xl text-center">
-                <span className="mb-2 block text-[0.66rem] uppercase" style={{ color: "#B98A2F", fontFamily: "'Montserrat', sans-serif", letterSpacing: "0.34em" }}>Thank You</span>
-                <h2 style={{ fontSize: "clamp(2rem,7vw,3rem)", lineHeight: 1.3, color: "#8C6420" }}>
+                <h2 style={{ fontSize: "clamp(2rem,7vw,3rem)", lineHeight: 1.3, color: "#6A2C91" }}>
                   <span className={lang === "si" ? "font-sinhala-name" : "font-english-title tracking-wide"} style={{ fontVariantLigatures: "none" }}>{lang === 'si' ? 'ස්තුතියි' : 'Thank You'}</span>
                 </h2>
-                <div aria-hidden="true" className="mt-3" style={{ width: "120px", aspectRatio: "2100 / 756", margin: "0 auto", background: "linear-gradient(180deg, #D8B45F 0%, #B98A2F 55%, #8C6420 100%)", WebkitMaskImage: "url(/lotus-mandala/lotus-flourish.svg)", maskImage: "url(/lotus-mandala/lotus-flourish.svg)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskPosition: "center", maskPosition: "center" }}></div>
-                <p className="mx-auto mt-6 max-w-[42ch] text-[1.02rem] leading-[1.9] text-[#5A4A33]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif` }}>
+                <div aria-hidden="true" className="mt-3" style={{ width: "120px", aspectRatio: "2100 / 756", margin: "0 auto", background: "linear-gradient(180deg, #C9A3E6 0%, #9B5FC8 55%, #6A2C91 100%)", WebkitMaskImage: "url(/lotus-mandala/lotus-flourish.svg)", maskImage: "url(/lotus-mandala/lotus-flourish.svg)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskPosition: "center", maskPosition: "center" }}></div>
+                <p className="mx-auto mt-6 max-w-[42ch] text-[1.02rem] leading-[1.9] text-[#4A3358]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif` }}>
                   {lang === 'si' ? 'අපගේ ජීවිතයේ සුන්දරම දිනය ඔබගේ පැමිණීමෙන් සහ ආශිර්වාදයෙන් තවත් අර්ථවත් වනු ඇත. ඔබගේ ආදරයට සහ සුබ පැතුම්වලට අපගේ හෘදයාංගම ස්තුතිය.' : 'Your presence and blessings will make the most beautiful day of our lives even more meaningful. Our heartfelt thanks for your love and good wishes.'}
                 </p>
                 <p className="mt-5">
-                  <span className={lang === "si" ? "font-sinhala-name" : "font-english-title tracking-wide"} style={{ fontVariantLigatures: "none", color: "#8C6420", fontSize: "clamp(1.4rem,4.2vw,2rem)", lineHeight: 1.15 }}>
-                    {lang === 'si' ? 'ජනනි සහ හසුන්' : 'Janani & Hasun'}
+                  <span className={lang === "si" ? "font-sinhala-name" : "font-english-title tracking-wide"} style={{ fontVariantLigatures: "none", color: "#6A2C91", fontSize: "clamp(1.4rem,4.2vw,2rem)", lineHeight: 1.15 }}>
+                    {lang === 'si' ? 'තේජානි සහ සඳුල' : 'Thejani & Sandula'}
                   </span>
                 </p>
               </div>
             </section>
 
             <section id="footer" className="relative overflow-hidden w-full">
-              <div className="relative px-6 py-9 text-center sm:py-12" style={{ background: "linear-gradient(180deg, #8C6420 0%, #6E4D16 100%)", color: "#F8F1DC" }}>
-                <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.08]" aria-hidden="true">
-                  <div style={{ width: "420px", height: "420px", transform: "rotate(258.188deg)" }}>
-                    <div aria-hidden="true" style={{ width: "100%", height: "100%", background: "#F8F1DC", WebkitMaskImage: "url(/Gemini_Generated_Image_e4kwdre4kwdre4kw-removebg-preview.png)", maskImage: "url(/Gemini_Generated_Image_e4kwdre4kwdre4kw-removebg-preview.png)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskPosition: "center", maskPosition: "center" }}></div>
-                  </div>
-                </div>
+              <div className="relative px-6 py-9 text-center sm:py-12" style={{ background: "linear-gradient(180deg, #6A2C91 0%, #56236F 100%)", color: "#F7EEFC" }}>
                 
                 <div className="relative z-10">
-                  <div className="text-[0.7rem] uppercase tracking-[0.4em]" style={{ fontFamily: "'Montserrat', sans-serif", opacity: 0.85 }}>Save the date</div>
+                  <div className="text-[0.7rem] uppercase tracking-[0.4em]" style={{ fontFamily: "'Montserrat', sans-serif", opacity: 0.85 }}>{lang === 'si' ? 'සුබ දිනය' : 'Save the date'}</div>
                   <div className="my-3.5" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 500, fontSize: "clamp(2.4rem,9vw,5rem)", lineHeight: 1, letterSpacing: "0.04em" }}>
-                    10 . 12 . 26
-                  </div>
-                  <div className="mb-6 text-[1.05rem] leading-[1.85]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#EDDFB8" }}>
-                    {lang === 'si' ? 'ආදරයෙන්, දෙපවුලේ ආරාධනයයි' : 'With love, from both families'}
+                    04 . 04 . 27
                   </div>
                   
-                  <div className="mb-8 flex flex-col items-center gap-1 text-[1rem]" style={{ fontFamily: `${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#EDDFB8" }}>
-                    <div className="font-bold uppercase tracking-widest text-[0.75rem] mb-1" style={{ fontFamily: "'Montserrat', sans-serif", opacity: 0.85 }}>Contact</div>
+                  <div className="mb-8 flex flex-col items-center gap-1 text-[1rem]" style={{ fontFamily: `${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#E4D3F0" }}>
+                    <div className="font-bold uppercase tracking-widest text-[0.75rem] mb-1" style={{ fontFamily: "'Montserrat', sans-serif", opacity: 0.85 }}>{lang === 'si' ? 'විමසීම්' : 'Contact'}</div>
                     {INVITATION.rsvpContacts.map((contact) => {
                       const intl = `94${contact.phone.replace(/\D/g, "").replace(/^0/, "")}`;
                       return (
                         <div key={contact.phone} className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 py-1">
                           <span>{contact.name} - {contact.phone}</span>
                           <span className="flex items-center gap-2">
-                            <a href={`tel:+${intl}`} aria-label={`Call ${contact.name}`} className="grid h-8 w-8 place-items-center rounded-full transition-transform hover:-translate-y-0.5 active:scale-90" style={{ background: "rgba(248, 241, 220, 0.14)", border: "1px solid rgba(237, 223, 184, 0.5)", color: "#F8F1DC" }}>
+                            <a href={`tel:+${intl}`} aria-label={`Call ${contact.name}`} className="grid h-8 w-8 place-items-center rounded-full transition-transform hover:-translate-y-0.5 active:scale-90" style={{ background: "rgba(247, 238, 252, 0.14)", border: "1px solid rgba(228, 211, 240, 0.5)", color: "#F7EEFC" }}>
                               <Phone className="h-3.5 w-3.5" />
                             </a>
-                            <a href={`https://wa.me/${intl}`} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${contact.name}`} className="grid h-8 w-8 place-items-center rounded-full transition-transform hover:-translate-y-0.5 active:scale-90" style={{ background: "rgba(248, 241, 220, 0.14)", border: "1px solid rgba(237, 223, 184, 0.5)", color: "#F8F1DC" }}>
+                            <a href={`https://wa.me/${intl}`} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${contact.name}`} className="grid h-8 w-8 place-items-center rounded-full transition-transform hover:-translate-y-0.5 active:scale-90" style={{ background: "rgba(247, 238, 252, 0.14)", border: "1px solid rgba(228, 211, 240, 0.5)", color: "#F7EEFC" }}>
                               <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.41 9.41 0 0 1 2.77 6.7c0 5.22-4.25 9.46-9.47 9.46zm8.06-17.53A11.32 11.32 0 0 0 12.05.63C5.77.63.66 5.74.66 12.02c0 2.01.52 3.97 1.52 5.69L.56 23.62l6.04-1.58a11.36 11.36 0 0 0 5.44 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.33-8.05z"/></svg>
                             </a>
                           </span>
@@ -930,13 +992,13 @@ export default function WeddingInvitation() {
                   </div>
 
                   <div className="relative mx-auto mb-7" style={{ width: "150px", height: "54px" }}>
-                    <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ width: "130px", height: "130px", borderRadius: "50%", background: "radial-gradient(50% 50%, rgba(251, 241, 212, 0.55) 0%, rgba(251, 241, 212, 0) 70%)", transform: "scale(1.0466)" }}></div>
-                    <div aria-hidden="true" style={{ position: "relative", width: "150px", height: "54px", opacity: 0.95, background: "#EDDFB8", WebkitMaskImage: "url(/lotus-mandala/lotus-flourish.svg)", maskImage: "url(/lotus-mandala/lotus-flourish.svg)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskPosition: "center", maskPosition: "center" }}></div>
+                    <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ width: "130px", height: "130px", borderRadius: "50%", background: "radial-gradient(50% 50%, rgba(245, 232, 252, 0.55) 0%, rgba(245, 232, 252, 0) 70%)", transform: "scale(1.0466)" }}></div>
+                    <div aria-hidden="true" style={{ position: "relative", width: "150px", height: "54px", opacity: 0.95, background: "#E4D3F0", WebkitMaskImage: "url(/lotus-mandala/lotus-flourish.svg)", maskImage: "url(/lotus-mandala/lotus-flourish.svg)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskPosition: "center", maskPosition: "center" }}></div>
                   </div>
                   
                   <div className="mt-14 opacity-80 transition-opacity hover:opacity-100">
-                    <p className="text-[#D4AF37] text-[0.7rem] sm:text-xs font-sans tracking-wider" style={{ fontFamily: "'Montserrat', sans-serif" }}>
-                      Want a beautiful wedding website like this? Create yours with <a target="_blank" rel="noreferrer" className="text-white hover:text-[#D4AF37] underline transition-colors" href="https://wa.me/94707819074">invitemint</a>
+                    <p className="text-[#B57EDC] text-[0.7rem] sm:text-xs font-sans tracking-wider" style={{ fontFamily: "'Montserrat', sans-serif" }}>
+                      Want a beautiful wedding website like this? Create yours with <a target="_blank" rel="noreferrer" className="text-white hover:text-[#B57EDC] underline transition-colors" href="https://wa.me/94707819074">invitemint</a>
                     </p>
                   </div>
                 </div>
@@ -952,7 +1014,7 @@ export default function WeddingInvitation() {
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
         onClick={toggleMusic}
-        className="fixed bottom-6 right-6 z-[60] bg-white text-[#87937a] p-3 rounded-full shadow-lg hover:bg-[#87937a]/10 transition-colors"
+        className="fixed bottom-6 right-6 z-[60] bg-white text-[#9B5FC8] p-3 rounded-full shadow-lg hover:bg-[#9B5FC8]/10 transition-colors"
       >
         <div className="flex flex-col items-center">
           {isPlaying ? (
@@ -1007,7 +1069,7 @@ export default function WeddingInvitation() {
             }
 
             ::-webkit-scrollbar-thumb {
-              background: #87937a66;
+              background: #9B5FC866;
               border-radius: 10px;
             }
           `,

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700;800&family=Noto+Serif+Sinhala:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @font-face {
@@ -19,6 +19,15 @@
   letter-spacing: 0.01em;
 }
 
+/* Elegant Unicode Sinhala serif for the hero title and couple names.
+   Doubled class beats the global ".dl-manel-bold *" font override. */
+.dl-manel-bold .font-hero-sinhala,
+.font-hero-sinhala.font-hero-sinhala {
+  font-family: 'Noto Serif Sinhala', 'Abhaya Libre', serif !important;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
 .font-english-title {
   font-family: 'Cormorant Garamond', Georgia, serif !important;
   font-weight: 700 !important;
@@ -33,24 +42,24 @@
   --font-playball: "Abhaya Libre", cursive;
   --font-sinhala: "Abhaya Libre";
 
-  --color-sage: #66724A;
-  --color-paper: #E8E0CF;
+  --color-sage: #9B5FC8;
+  --color-paper: #EFE6F5;
 
-  --color-theme-50: #F7F3E8;
-  --color-theme-100: #E8E0CF;
-  --color-theme-200: #DCCEA8;
-  --color-theme-300: #B7A166;
-  --color-theme-400: #A68A4A;
-  --color-theme-500: #7B6C55;
-  --color-theme-600: #66724A;
-  --color-theme-700: #4B4032;
-  --color-theme-800: #304B36;
-  --color-theme-900: #24382A;
+  --color-theme-50: #F8F3FC;
+  --color-theme-100: #EFE6F5;
+  --color-theme-200: #D9C6E8;
+  --color-theme-300: #A98BC2;
+  --color-theme-400: #8E62B0;
+  --color-theme-500: #6E5A7E;
+  --color-theme-600: #8E62B0;
+  --color-theme-700: #3E2C4A;
+  --color-theme-800: #56236F;
+  --color-theme-900: #3F1A55;
 }
 
 :root {
   background-color: var(--color-paper);
-  color: #4D412F;
+  color: #3F2B4D;
   font-family: var(--font-sinhala);
 }
 
@@ -107,7 +116,7 @@ body {
     radial-gradient(circle at 10% 10%, rgba(45, 90, 39, 0.15), transparent 40%),
     radial-gradient(circle at 90% 90%, rgba(21, 128, 61, 0.1), transparent 40%),
     radial-gradient(circle at 50% 20%, rgba(162, 197, 160, 0.2), transparent 50%),
-    linear-gradient(rgba(232, 224, 207, 0.78), rgba(232, 224, 207, 0.78)),
+    linear-gradient(rgba(239, 230, 245, 0.78), rgba(239, 230, 245, 0.78)),
     url('/vintage_paper.png');
   background-size: cover;
   background-attachment: fixed;

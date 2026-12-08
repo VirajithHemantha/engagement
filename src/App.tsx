@@ -652,7 +652,7 @@ export default function WeddingInvitation() {
                   <span className="block" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 600, color: "#9B5FC8", fontSize: "4cqw", letterSpacing: "0.12em" }}>
                     {lang === 'si' ? 'සාදර ඇරයුමයි' : "You're Invited"}
                   </span>
-                  <h1 aria-label={lang === 'si' ? 'විවාහ ගිවිසගැනීමේ උත්සවය' : 'Engagement Ceremony'} className="mt-[3cqw]" style={{ fontSize: "9cqw", lineHeight: 1.35, color: "#6A2C91" }}>
+                  <h1 aria-label={lang === 'si' ? 'විවාහ ගිවිසගැනීමේ උත්සවය' : 'Engagement Ceremony'} className="mt-[3cqw]" style={{ fontSize: "9cqw", lineHeight: 1.08, color: "#6A2C91" }}>
                     <span aria-hidden="true" className={lang === "si" ? "font-hero-sinhala" : "font-english-title tracking-wide"} style={{ fontVariantLigatures: "none" }}>{lang === 'si' ? <>විවාහ ගිවිසගැනීමේ<br />උත්සවය</> : <>Engagement<br />Ceremony</>}</span>
                   </h1>
                 </div>

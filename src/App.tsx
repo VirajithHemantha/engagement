@@ -854,89 +854,144 @@ we invite you with love.`}
             </section>
 
 
-            <section id="rsvp" className="px-6 py-9 sm:px-7 sm:py-12 relative z-10 w-full" style={{ background: "rgba(228, 211, 240, 0.4)" }}>
-              <div className="mx-auto max-w-xl text-center">
-                <h2 style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 700, color: "#6A2C91", fontSize: "clamp(1.6rem,4vw,2.3rem)" }}>{lang === 'si' ? 'පැමිණීම දන්වන්න' : 'RSVP'}</h2>
+            <section id="rsvp" className="relative z-10 w-full overflow-hidden px-5 pb-16 pt-12 sm:px-7 sm:pb-24 sm:pt-16" style={{ background: "radial-gradient(80% 60% at 50% 35%, #FBF6FF 0%, #F1E5F9 60%, #E8D8F4 100%)" }}>
+              {/* corner lotus ornaments */}
+              <LotusIcon size={150} petals={9} className="pointer-events-none absolute -left-10 top-10 rotate-[18deg] opacity-[0.16]" />
+              <LotusIcon size={170} petals={9} className="pointer-events-none absolute -right-12 bottom-8 -rotate-[20deg] opacity-[0.16]" />
+
+              <div className="relative mx-auto max-w-lg text-center">
+                <h2 style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 700, color: "#6A2C91", fontSize: "clamp(1.7rem,4.6vw,2.4rem)" }}>{lang === 'si' ? 'පැමිණීම දන්වන්න' : 'RSVP'}</h2>
                 <div aria-hidden="true" className="mt-3" style={{ width: "120px", aspectRatio: "2100 / 756", margin: "0 auto", background: "linear-gradient(180deg, #C9A3E6 0%, #9B5FC8 55%, #6A2C91 100%)", WebkitMaskImage: "url(/lotus-mandala/lotus-flourish.svg)", maskImage: "url(/lotus-mandala/lotus-flourish.svg)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskPosition: "center", maskPosition: "center" }}></div>
-                
-                <p className="mx-auto mb-2 mt-5 max-w-[44ch] leading-[1.85]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#7E6A8C" }}>
+                <p className="mx-auto mt-4 max-w-[44ch] text-[1.12rem] leading-[1.85]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#7E6A8C" }}>
                   {lang === 'si' ? 'ඔබගේ පැමිණීම අපට මහත් සතුටකි.' : 'Your presence is our greatest joy.'}
                 </p>
-                <p className="mb-9 text-[1.08rem]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 600, color: "#6A2C91" }}>
-                  {lang === 'si' ? 'ඔබගේ පැමිණීම තහවුරු කරන්න' : 'Please confirm your attendance'}
-                </p>
-                
-                <form onSubmit={handleRsvpSubmit} className="rounded-[120px_120px_22px_22px] px-6 pb-10 pt-16 text-left sm:px-12 sm:pt-20" style={{ background: "#FCF8FF", border: "1px solid rgba(155, 95, 200, 0.4)", boxShadow: "0 30px 60px -40px rgba(80,30,110,0.45)" }}>
-                  <div className="mb-5 flex flex-col gap-1.5">
-                    <label htmlFor="lm-name" className="text-[1.05rem]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 600, color: "#6A2C91" }}>{lang === 'si' ? 'සම්පූර්ණ නම' : 'Full Name'}</label>
-                    <input 
-                      id="lm-name" 
-                      type="text" 
-                      required 
-                      placeholder={lang === "si" ? "ඔබගේ නම" : "Your Name"} 
-                      className="w-full px-4 py-3 focus:outline-none" 
-                      style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, background: "#FCF8FF", border: "1px solid rgba(155, 95, 200, 0.45)", borderRadius: "10px", color: "#4A3358" }} 
-                      value={rsvpForm.name}
-                      onChange={(e) => {
-                        setRsvpStatus("idle");
-                        setRsvpForm((prev) => ({ ...prev, name: e.target.value }));
-                      }}
-                    />
-                  </div>
-                  
-                  <div className="mb-5">
-                    <p className="mb-2.5 text-[1.05rem]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 600, color: "#6A2C91" }}>{lang === 'si' ? 'සහභාගි වෙනවාද?' : 'Are you attending?'}</p>
-                    <div className="flex gap-3">
-                      <button 
-                        type="button" 
-                        onClick={() => {
-                          setRsvpStatus("idle");
-                          setRsvpForm((prev) => ({ ...prev, guests: "1" }));
-                        }}
-                        className="flex-1 px-3 py-3.5 text-center transition-colors" 
-                        style={{ 
-                          borderRadius: "10px", 
-                          border: "1px solid rgba(155, 95, 200, 0.45)", 
-                          background: rsvpForm.guests !== "0" ? "linear-gradient(135deg, #9B5FC8, #6A2C91)" : "transparent",
-                          color: rsvpForm.guests !== "0" ? "#FFFBFF" : "#7E6A8C",
-                          fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, 
-                          fontWeight: 600 
-                        }}>
-                        {lang === 'si' ? 'සතුටින් සහභාගි වෙමි' : 'Joyfully Attending'}
-                      </button>
-                      <button 
-                        type="button" 
-                        onClick={() => {
-                          setRsvpStatus("idle");
-                          setRsvpForm((prev) => ({ ...prev, guests: "0" }));
-                        }}
-                        className="flex-1 px-3 py-3.5 text-center transition-colors" 
-                        style={{ 
-                          borderRadius: "10px", 
-                          border: "1px solid rgba(155, 95, 200, 0.45)", 
-                          background: rsvpForm.guests === "0" ? "linear-gradient(135deg, #9B5FC8, #6A2C91)" : "transparent",
-                          color: rsvpForm.guests === "0" ? "#FFFBFF" : "#7E6A8C",
-                          fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, 
-                          fontWeight: 600 
-                        }}>
-                        {lang === 'si' ? 'සහභාගි විය නොහැක' : 'Unable to Attend'}
-                      </button>
+
+                {/* invitation card */}
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.9, ease: "easeOut" }}
+                  className="relative mt-14"
+                >
+                  {/* medallion on the arch */}
+                  <div className="absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2">
+                    <div className="grid h-[76px] w-[76px] place-items-center rounded-full" style={{ background: "radial-gradient(circle at 50% 35%, #FFFFFF 0%, #F3E8FA 70%)", boxShadow: "0 0 0 5px #FCF8FF, 0 0 0 6px rgba(155, 95, 200, 0.4), 0 14px 26px -12px rgba(80,30,110,0.55)" }}>
+                      <LotusIcon size={46} petals={7} />
                     </div>
                   </div>
-                  
-                  {(rsvpStatus === "success" || rsvpStatus === "error") && (
-                    <p className={`text-sm text-center font-semibold mb-4 ${rsvpStatus === "success" ? "text-emerald-600" : "text-red-500"}`}>
-                      {rsvpStatus === "success"
-                        ? lang === "si" ? "ඔබගේ පැමිණීම තහවුරු කිරීම සාර්ථකව යවා ඇත." : "Your RSVP has been sent successfully."
-                        : lang === "si" ? "කරුණාකර ඔබගේ නම ඇතුළත් කර නැවත උත්සාහ කරන්න." : "Please enter your name and try again."}
-                    </p>
-                  )}
-                  
-                  <button type="submit" disabled={rsvpStatus === "sending"} className="inline-flex w-full items-center justify-center gap-2.5 rounded-full py-4 text-[1.14rem] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95 disabled:opacity-60" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 700, background: "linear-gradient(135deg, #9B5FC8, #6A2C91)", color: "#FFFBFF", boxShadow: "0 14px 30px -12px rgba(80,30,110,0.6)" }}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-send h-4 w-4" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg>
-                    {rsvpStatus === "sending" ? (lang === "si" ? "යවමින්..." : "Sending...") : (lang === "si" ? "පිළිතුර යවන්න" : "Send RSVP")}
-                  </button>
-                </form>
+
+                  <div className="relative overflow-hidden rounded-t-[999px] rounded-b-[28px] px-6 pb-9 pt-16 sm:px-10 sm:pt-20" style={{ background: "linear-gradient(180deg, #FFFFFF 0%, #FCF8FF 60%, #F7EFFC 100%)", border: "1px solid rgba(155, 95, 200, 0.4)", boxShadow: "0 34px 70px -42px rgba(80,30,110,0.6), inset 0 0 0 8px rgba(252, 248, 255, 0.95), inset 0 0 0 9px rgba(155, 95, 200, 0.22)" }}>
+                    <AnimatePresence mode="wait" initial={false}>
+                      {rsvpStatus === "success" ? (
+                        <motion.div key="done" initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} className="flex flex-col items-center py-6 text-center">
+                          <motion.div initial={{ scale: 0.3, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 120, damping: 10 }}>
+                            <LotusIcon size={96} petals={9} />
+                          </motion.div>
+                          <p className="mt-4" style={{ fontFamily: `'Noto Serif Sinhala', 'Abhaya Libre', serif`, fontWeight: 600, color: "#6A2C91", fontSize: "clamp(1.4rem,5vw,1.8rem)" }}>
+                            {lang === 'si' ? 'බොහොම ස්තුතියි!' : 'Thank you!'}
+                          </p>
+                          <p className="mt-2 max-w-[30ch] text-[1.1rem] leading-[1.8]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#7E6A8C" }}>
+                            {lang === 'si' ? 'ඔබගේ පිළිතුර අප වෙත ලැබුණා.' : 'We have received your reply.'}
+                          </p>
+                          <button type="button" onClick={() => setRsvpStatus("idle")} className="mt-6 text-[1rem] underline underline-offset-4" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#9B5FC8" }}>
+                            {lang === 'si' ? 'තවත් පිළිතුරක් යවන්න' : 'Send another reply'}
+                          </button>
+                        </motion.div>
+                      ) : (
+                        <motion.form key="form" onSubmit={handleRsvpSubmit} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, y: -10 }} className="text-left">
+                          <p className="mb-7 text-center text-[1.15rem]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 600, color: "#6A2C91" }}>
+                            {lang === 'si' ? 'ඔබගේ පැමිණීම තහවුරු කරන්න' : 'Please confirm your attendance'}
+                          </p>
+
+                          {/* name: underline field */}
+                          <label htmlFor="lm-name" className="block text-[1.05rem]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 600, color: "#9B5FC8" }}>{lang === 'si' ? 'සම්පූර්ණ නම' : 'Full Name'}</label>
+                          <div className="group relative mt-1">
+                            <input
+                              id="lm-name"
+                              type="text"
+                              required
+                              placeholder={lang === "si" ? "ඔබගේ නම ලියන්න" : "Write your name"}
+                              className="peer w-full border-0 border-b bg-transparent px-1 pb-2.5 pt-2 text-[1.15rem] focus:outline-none"
+                              style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, borderColor: "rgba(155, 95, 200, 0.45)", color: "#4A3358" }}
+                              value={rsvpForm.name}
+                              onChange={(e) => {
+                                setRsvpStatus("idle");
+                                setRsvpForm((prev) => ({ ...prev, name: e.target.value }));
+                              }}
+                            />
+                            <span aria-hidden="true" className="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 transition-all duration-500 peer-focus:w-full" style={{ background: "linear-gradient(90deg, #C9A3E6, #6A2C91, #C9A3E6)" }}></span>
+                          </div>
+
+                          {/* attendance choice cards */}
+                          <p className="mb-3 mt-8 text-[1.05rem]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 600, color: "#9B5FC8" }}>{lang === 'si' ? 'සහභාගි වෙනවාද?' : 'Are you attending?'}</p>
+                          <div className="grid grid-cols-2 gap-3">
+                            {[
+                              { val: "yes", on: rsvpForm.guests !== "0", label: lang === 'si' ? 'සතුටින් සහභාගි වෙමි' : 'Joyfully Attending', petals: 7, set: () => setRsvpForm((prev) => ({ ...prev, guests: prev.guests === "0" ? "1" : prev.guests })) },
+                              { val: "no", on: rsvpForm.guests === "0", label: lang === 'si' ? 'සහභාගි විය නොහැක' : 'Unable to Attend', petals: 3, set: () => setRsvpForm((prev) => ({ ...prev, guests: "0" })) },
+                            ].map((opt) => (
+                              <motion.button
+                                key={opt.val}
+                                type="button"
+                                whileTap={{ scale: 0.96 }}
+                                onClick={() => { setRsvpStatus("idle"); opt.set(); }}
+                                aria-pressed={opt.on}
+                                className="relative flex flex-col items-center gap-1.5 overflow-hidden rounded-[22px] px-3 pb-4 pt-3 text-center"
+                                style={{ border: opt.on ? "1px solid transparent" : "1px solid rgba(155, 95, 200, 0.35)", background: opt.on ? "transparent" : "rgba(255, 255, 255, 0.7)", color: opt.on ? "#FFFBFF" : "#6A2C91" }}
+                              >
+                                {opt.on && (
+                                  <motion.span layoutId="rsvp-choice" className="absolute inset-0 -z-0 rounded-[22px]" style={{ background: "linear-gradient(150deg, #B57EDC 0%, #9B5FC8 45%, #6A2C91 100%)", boxShadow: "0 14px 26px -14px rgba(80,30,110,0.7)" }} transition={{ type: "spring", stiffness: 260, damping: 26 }} />
+                                )}
+                                <span className="relative z-10 grid h-12 w-12 place-items-center rounded-full" style={{ background: opt.on ? "rgba(255, 255, 255, 0.95)" : "rgba(228, 211, 240, 0.6)" }}>
+                                  <LotusIcon size={opt.val === "yes" ? 34 : 26} petals={opt.petals} />
+                                </span>
+                                <span className="relative z-10 text-[1rem] leading-snug" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 600 }}>{opt.label}</span>
+                              </motion.button>
+                            ))}
+                          </div>
+
+                          {/* guest counter, only when attending */}
+                          <AnimatePresence initial={false}>
+                            {rsvpForm.guests !== "0" && (
+                              <motion.div key="count" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.4 }} className="overflow-hidden">
+                                <div className="mt-6 flex items-center justify-between gap-3 rounded-[18px] px-4 py-3" style={{ background: "rgba(228, 211, 240, 0.4)", border: "1px dashed rgba(155, 95, 200, 0.45)" }}>
+                                  <span className="text-[1.05rem]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 600, color: "#6A2C91" }}>{lang === 'si' ? 'පැමිණෙන ගණන' : 'Number of guests'}</span>
+                                  <div className="flex items-center gap-3">
+                                    {[-1, 1].map((d) => (
+                                      <button
+                                        key={d}
+                                        type="button"
+                                        aria-label={d < 0 ? 'decrease' : 'increase'}
+                                        onClick={() => setRsvpForm((prev) => ({ ...prev, guests: String(Math.min(10, Math.max(1, Number(prev.guests) + d))) }))}
+                                        className={`grid h-9 w-9 place-items-center rounded-full text-xl leading-none transition-transform active:scale-90 ${d < 0 ? 'order-1' : 'order-3'}`}
+                                        style={{ background: "#FFFFFF", color: "#6A2C91", border: "1px solid rgba(155, 95, 200, 0.45)" }}
+                                      >
+                                        {d < 0 ? '−' : '+'}
+                                      </button>
+                                    ))}
+                                    <span className="order-2 w-8 text-center tabular-nums" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 700, fontSize: "1.7rem", color: "#6A2C91" }}>{rsvpForm.guests}</span>
+                                  </div>
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+
+                          {rsvpStatus === "error" && (
+                            <p className="mt-5 text-center text-[1rem] font-semibold text-[#B4235A]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif` }}>
+                              {lang === "si" ? "කරුණාකර ඔබගේ නම ඇතුළත් කර නැවත උත්සාහ කරන්න." : "Please enter your name and try again."}
+                            </p>
+                          )}
+
+                          <button type="submit" disabled={rsvpStatus === "sending"} className="group relative mt-8 inline-flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-full py-4 text-[1.16rem] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95 disabled:opacity-60" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 700, background: "linear-gradient(135deg, #9B5FC8, #6A2C91)", color: "#FFFBFF", boxShadow: "0 16px 30px -12px rgba(80,30,110,0.6)" }}>
+                            <span aria-hidden="true" className="absolute inset-y-0 -left-1/3 w-1/3 -skew-x-12 bg-white/25 transition-all duration-700 group-hover:left-[110%]"></span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg>
+                            {rsvpStatus === "sending" ? (lang === "si" ? "යවමින්..." : "Sending...") : (lang === "si" ? "පිළිතුර යවන්න" : "Send RSVP")}
+                          </button>
+                        </motion.form>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </motion.div>
               </div>
             </section>
 

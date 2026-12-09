@@ -1004,17 +1004,21 @@ we invite you with love.`}
             <section id="thank-you" className="relative z-10 w-full overflow-hidden px-6 py-16 sm:px-7 sm:py-24 bg-[#F5EEFA]">
               <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(70% 60% at 50% 50%, rgba(252, 248, 255, 0.92) 0%, rgba(252, 248, 255, 0.7) 55%, rgba(245, 238, 250, 0.35) 100%)" }}></div>
               <div className="relative mx-auto max-w-xl text-center">
-                <h2 style={{ fontSize: "clamp(2rem,7vw,3rem)", lineHeight: 1.3, color: "#6A2C91" }}>
-                  <span className={lang === "si" ? "font-sinhala-name" : "font-english-title tracking-wide"} style={{ fontVariantLigatures: "none" }}>{lang === 'si' ? 'ස්තුතියි' : 'Thank You'}</span>
+                <h2 aria-label={lang === 'si' ? 'ස්තුතියි' : undefined} style={{ fontSize: "clamp(2rem,7vw,3rem)", lineHeight: 1.3, color: "#6A2C91" }}>
+                  {/* Sinhala uses the legacy Nimsara font: "ia;=;shs" renders as ස්තුතියි */}
+                  {lang === 'si'
+                    ? <span aria-hidden="true" className="font-nimsara" style={{ fontSize: "1.3em" }}>{"ia;=;shs"}</span>
+                    : <span className="font-english-title tracking-wide" style={{ fontVariantLigatures: "none" }}>Thank You</span>}
                 </h2>
                 <div aria-hidden="true" className="mt-3" style={{ width: "120px", aspectRatio: "2100 / 756", margin: "0 auto", background: "linear-gradient(180deg, #C9A3E6 0%, #9B5FC8 55%, #6A2C91 100%)", WebkitMaskImage: "url(/lotus-mandala/lotus-flourish.svg)", maskImage: "url(/lotus-mandala/lotus-flourish.svg)", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskPosition: "center", maskPosition: "center" }}></div>
                 <p className="mx-auto mt-6 max-w-[42ch] text-[1.14rem] leading-[1.9] text-[#4A3358]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif` }}>
                   {lang === 'si' ? 'අපගේ ජීවිතයේ සුන්දරම දිනය ඔබගේ පැමිණීමෙන් සහ ආශිර්වාදයෙන් තවත් අර්ථවත් වනු ඇත. ඔබගේ ආදරයට සහ සුබ පැතුම්වලට අපගේ හෘදයාංගම ස්තුතිය.' : 'Your presence and blessings will make the most beautiful day of our lives even more meaningful. Our heartfelt thanks for your love and good wishes.'}
                 </p>
-                <p className="mt-5">
-                  <span className={lang === "si" ? "font-sinhala-name" : "font-english-title tracking-wide"} style={{ fontVariantLigatures: "none", color: "#6A2C91", fontSize: "clamp(1.4rem,4.2vw,2rem)", lineHeight: 1.15 }}>
-                    {lang === 'si' ? 'තේජානි සහ සඳුල' : 'Thejani & Sandula'}
-                  </span>
+                <p className="mt-5" aria-label={lang === 'si' ? 'තේජානි සහ සඳුල' : undefined}>
+                  {/* "f;acdks iy iª," renders as තේජානි සහ සඳුල in Nimsara */}
+                  {lang === 'si'
+                    ? <span aria-hidden="true" className="font-nimsara" style={{ color: "#6A2C91", fontSize: "clamp(1.9rem,5.6vw,2.6rem)", lineHeight: 1.3 }}>{"f;acdks iy iª,"}</span>
+                    : <span className="font-english-title tracking-wide" style={{ fontVariantLigatures: "none", color: "#6A2C91", fontSize: "clamp(1.4rem,4.2vw,2rem)", lineHeight: 1.15 }}>Thejani &amp; Sandula</span>}
                 </p>
               </div>
             </section>

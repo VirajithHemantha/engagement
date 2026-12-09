@@ -151,8 +151,10 @@ function FloatingPetals() {
 /** Simple lotus drawn from rotated petals; used as ornament in the countdown. */
 function LotusIcon({ size = 28, petals = 7, className = "", style }: { size?: number; petals?: number; className?: string; style?: React.CSSProperties }) {
   const spread = 150;
+  // Side petals fan out to ±75°, reaching past x=0/100; this viewBox fits the whole bloom (petals, stroke and base).
+  const vb = { x: -25, y: 11, w: 150, h: 84 };
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100" className={className} style={style} aria-hidden="true">
+    <svg width={size} height={(size * vb.h) / vb.w} viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`} overflow="visible" className={className} style={style} aria-hidden="true">
       <defs>
         <linearGradient id="lotus-petal" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#E3CCF5" />
@@ -197,7 +199,7 @@ function CountdownTimer({ lang = "si" }: { isDark?: boolean, lang?: "si" | "en" 
   if (timeLeft <= 0) {
     return (
       <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="mt-8 flex flex-col items-center gap-3">
-        <LotusIcon size={72} petals={9} />
+        <LotusIcon size={96} petals={9} />
         <p style={{ fontFamily: `'Noto Serif Sinhala', 'Abhaya Libre', serif`, fontWeight: 600, color: "#6A2C91", fontSize: "clamp(1.4rem,5vw,2rem)" }}>
           {lang === "si" ? "අද අපේ සුබ දවසයි!" : "Today is the day!"}
         </p>
@@ -230,7 +232,7 @@ function CountdownTimer({ lang = "si" }: { isDark?: boolean, lang?: "si" | "en" 
             transition={{ delay: i * 0.14, type: "spring", stiffness: 90, damping: 14 }}
             className="flex flex-col items-center"
           >
-            <LotusIcon size={30} petals={5} className="-mb-2 relative z-10 drop-shadow-[0_3px_6px_rgba(106,44,145,0.25)]" />
+            <LotusIcon size={40} petals={5} className="-mb-2 relative z-10 drop-shadow-[0_3px_6px_rgba(106,44,145,0.25)]" />
             <div className="relative aspect-square w-full max-w-[120px]">
               {/* soft halo; the seconds ring breathes */}
               <motion.div
@@ -877,7 +879,7 @@ we invite you with love.`}
                   {/* medallion on the arch */}
                   <div className="absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2">
                     <div className="grid h-[76px] w-[76px] place-items-center rounded-full" style={{ background: "radial-gradient(circle at 50% 35%, #FFFFFF 0%, #F3E8FA 70%)", boxShadow: "0 0 0 5px #FCF8FF, 0 0 0 6px rgba(155, 95, 200, 0.4), 0 14px 26px -12px rgba(80,30,110,0.55)" }}>
-                      <LotusIcon size={46} petals={7} />
+                      <LotusIcon size={62} petals={7} />
                     </div>
                   </div>
 
@@ -886,7 +888,7 @@ we invite you with love.`}
                       {rsvpStatus === "success" ? (
                         <motion.div key="done" initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} className="flex flex-col items-center py-6 text-center">
                           <motion.div initial={{ scale: 0.3, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 120, damping: 10 }}>
-                            <LotusIcon size={96} petals={9} />
+                            <LotusIcon size={130} petals={9} />
                           </motion.div>
                           <p className="mt-4" style={{ fontFamily: `'Noto Serif Sinhala', 'Abhaya Libre', serif`, fontWeight: 600, color: "#6A2C91", fontSize: "clamp(1.4rem,5vw,1.8rem)" }}>
                             {lang === 'si' ? 'බොහොම ස්තුතියි!' : 'Thank you!'}
@@ -943,7 +945,7 @@ we invite you with love.`}
                                   <motion.span layoutId="rsvp-choice" className="absolute inset-0 -z-0 rounded-[22px]" style={{ background: "linear-gradient(150deg, #B57EDC 0%, #9B5FC8 45%, #6A2C91 100%)", boxShadow: "0 14px 26px -14px rgba(80,30,110,0.7)" }} transition={{ type: "spring", stiffness: 260, damping: 26 }} />
                                 )}
                                 <span className="relative z-10 grid h-12 w-12 place-items-center rounded-full" style={{ background: opt.on ? "rgba(255, 255, 255, 0.95)" : "rgba(228, 211, 240, 0.6)" }}>
-                                  <LotusIcon size={opt.val === "yes" ? 34 : 26} petals={opt.petals} />
+                                  <LotusIcon size={opt.val === "yes" ? 40 : 34} petals={opt.petals} />
                                 </span>
                                 <span className="relative z-10 text-[1rem] leading-snug" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontWeight: 600 }}>{opt.label}</span>
                               </motion.button>
@@ -1025,7 +1027,7 @@ we invite you with love.`}
               </div>
 
               <div className="relative z-10 mx-auto max-w-xl px-6 pb-10 pt-8 text-center sm:pb-14">
-                <LotusIcon size={44} petals={7} className="mx-auto drop-shadow-[0_6px_14px_rgba(0,0,0,0.25)]" />
+                <LotusIcon size={64} petals={7} className="mx-auto drop-shadow-[0_6px_14px_rgba(0,0,0,0.25)]" />
 
                 <p className="mt-5 text-[1.08rem]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, color: "#D9C6E8", letterSpacing: "0.08em" }}>
                   {lang === 'si' ? 'විවාහ ගිවිසගැනීමේ උත්සවය' : 'Engagement Ceremony'}

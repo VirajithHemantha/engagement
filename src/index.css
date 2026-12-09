@@ -9,8 +9,10 @@
   font-display: swap;
 }
 
-.font-nimsara {
+.font-nimsara,
+.dl-manel-bold .font-nimsara.font-nimsara {
   font-family: 'nimsara' !important;
+  font-weight: normal;
 }
 
 .font-sinhala-name {

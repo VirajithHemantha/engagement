@@ -538,10 +538,11 @@ export default function WeddingInvitation() {
                     >
                       {lang === 'si' ? (
                         <>
-                          <p className="font-sinhala-name text-center" style={{ fontSize: "4.4cqw", lineHeight: 1.2, fontVariantLigatures: "none" }}>සුභ මංගලම්!</p>
-                          <p className="font-sinhala-name" style={{ marginTop: "9cqw", paddingLeft: "3cqw", fontSize: "5.2cqw", lineHeight: 1.2, fontVariantLigatures: "none" }}>තේජානි</p>
-                          <p className="font-sinhala-name" style={{ marginTop: "2.5cqw", paddingLeft: "13cqw", fontSize: "4cqw", lineHeight: 1.2 }}>සහ</p>
-                          <p className="font-sinhala-name" style={{ marginTop: "2.5cqw", paddingLeft: "9cqw", fontSize: "5.2cqw", lineHeight: 1.2, fontVariantLigatures: "none" }}>සඳුල</p>
+                          {/* Nimsara is a legacy (FM-layout) font: these Latin strings render as සුභ මංගලම්! / තේජානි / සහ / සඳුල */}
+                          <p className="font-nimsara text-center" lang="si" aria-label="සුභ මංගලම්!" style={{ fontSize: "6cqw", lineHeight: 1.3, whiteSpace: "nowrap" }}>{"iqN ux.,uaæ"}</p>
+                          <p className="font-nimsara" lang="si" aria-label="තේජානි" style={{ marginTop: "11cqw", paddingLeft: "2cqw", fontSize: "8.4cqw", lineHeight: 1.3 }}>{"f;acdks"}</p>
+                          <p className="font-nimsara" lang="si" aria-label="සහ" style={{ marginTop: "3.5cqw", paddingLeft: "12cqw", fontSize: "6cqw", lineHeight: 1.3 }}>{"iy"}</p>
+                          <p className="font-nimsara" lang="si" aria-label="සඳුල" style={{ marginTop: "3.5cqw", paddingLeft: "8cqw", fontSize: "8.4cqw", lineHeight: 1.3 }}>{"iª,"}</p>
                         </>
                       ) : (
                         <>

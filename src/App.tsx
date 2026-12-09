@@ -656,7 +656,10 @@ export default function WeddingInvitation() {
                     {lang === 'si' ? 'සාදර ඇරයුමයි' : "You're Invited"}
                   </span>
                   <h1 aria-label={lang === 'si' ? 'විවාහ ගිවිසගැනීමේ උත්සවය' : 'Engagement Ceremony'} className="mt-[3cqw]" style={{ fontSize: "9cqw", lineHeight: 1.08, color: "#6A2C91" }}>
-                    <span aria-hidden="true" className={lang === "si" ? "font-hero-sinhala" : "font-english-title tracking-wide"} style={{ fontVariantLigatures: "none" }}>{lang === 'si' ? <>විවාහ ගිවිසගැනීමේ<br />උත්සවය</> : <>Engagement<br />Ceremony</>}</span>
+                    {/* Sinhala uses the legacy Nimsara font: "jsjdy .sjsi.ekSfua / W;aijh" renders as විවාහ ගිවිසගැනීමේ / උත්සවය */}
+                    {lang === 'si'
+                      ? <span aria-hidden="true" className="font-nimsara whitespace-nowrap" style={{ fontSize: "10cqw", lineHeight: 1.25 }}>{"jsjdy .sjsi.ekSfua"}<br />{"W;aijh"}</span>
+                      : <span aria-hidden="true" className="font-english-title tracking-wide">Engagement<br />Ceremony</span>}
                   </h1>
                 </div>
 
@@ -671,9 +674,9 @@ Mr. & Mrs.
 Karunarathna`}
                     </p>
                     <p className="mt-[2.5cqw]" aria-label={lang === 'si' ? INVITATION.couple.brideFull : 'Thejani Karunarathna'}>
-                      <span aria-hidden="true" className={lang === "si" ? "font-hero-sinhala whitespace-nowrap" : "font-english-title tracking-wide whitespace-nowrap"} style={{ fontVariantLigatures: "none", fontSize: "8cqw", lineHeight: 1.2, color: "#6A2C91" }}>
-                        {lang === 'si' ? INVITATION.couple.bride : 'Thejani'}
-                      </span>
+                      {lang === 'si'
+                        ? <span aria-hidden="true" className="font-nimsara whitespace-nowrap" style={{ fontSize: "10.5cqw", lineHeight: 1.2, color: "#6A2C91" }}>{"f;acdks"}</span>
+                        : <span aria-hidden="true" className="font-english-title tracking-wide whitespace-nowrap" style={{ fontVariantLigatures: "none", fontSize: "8cqw", lineHeight: 1.2, color: "#6A2C91" }}>Thejani</span>}
                     </p>
                   </div>
                   <div className="absolute flex flex-col items-center justify-center text-center" style={{ right: "12%", top: "36.5%", height: "21.5%", width: "33%" }}>
@@ -686,9 +689,9 @@ Mr. & Mrs.
 Paragoda Liyanage`}
                     </p>
                     <p className="mt-[2.5cqw]" aria-label={lang === 'si' ? INVITATION.couple.groomFull : 'Sandula Paragoda Liyanage'}>
-                      <span aria-hidden="true" className={lang === "si" ? "font-hero-sinhala whitespace-nowrap" : "font-english-title tracking-wide whitespace-nowrap"} style={{ fontVariantLigatures: "none", fontSize: "8cqw", lineHeight: 1.2, color: "#6A2C91" }}>
-                        {lang === 'si' ? INVITATION.couple.groom : 'Sandula'}
-                      </span>
+                      {lang === 'si'
+                        ? <span aria-hidden="true" className="font-nimsara whitespace-nowrap" style={{ fontSize: "10.5cqw", lineHeight: 1.2, color: "#6A2C91" }}>{"iª,"}</span>
+                        : <span aria-hidden="true" className="font-english-title tracking-wide whitespace-nowrap" style={{ fontVariantLigatures: "none", fontSize: "8cqw", lineHeight: 1.2, color: "#6A2C91" }}>Sandula</span>}
                     </p>
                   </div>
               </motion.div>
